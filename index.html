@@ -4,16 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0a241c" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="TableLive" />
-  <title>TableLive Trainer — Poker Live Hors-Ligne &amp; Moteur Hybride 5 Étages</title>
+  <title>TableLive Trainer — Poker Live &amp; Moteur Hybride</title>
   <style>
-    /* =====================================================================
-       DESIGN SYSTEM AUTONOME (100% HORS-LIGNE, SANS CDN EXTERNE)
-       Feutrine émeraude profond + accents or & émeraude + couleurs GTO
-       ===================================================================== */
     :root {
       color-scheme: dark;
       --bg-deep: #061a14;
@@ -25,7 +17,6 @@
       --border-gold: rgba(234, 179, 8, 0.45);
       --emerald: #10b981;
       --emerald-bright: #34d399;
-      --emerald-dark: #065f46;
       --gold: #eab308;
       --amber: #f59e0b;
       --gold-soft: #fde047;
@@ -33,32 +24,23 @@
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
       --text-dim: #94a3b8;
-      /* Couleurs standard GTO Wizard */
+      /* Standard GTO Colors */
       --gto-allin: #7f1d1d;
       --gto-raise: #dc2626;
       --gto-call: #16a34a;
       --gto-fold: #1d4ed8;
-      --sat: env(safe-area-inset-top, 0px);
-      --sab: env(safe-area-inset-bottom, 0px);
-      --sal: env(safe-area-inset-left, 0px);
-      --sar: env(safe-area-inset-right, 0px);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0; min-height: 100%;
-      background-color: var(--bg-deep); color: var(--text-main);
+      background: var(--bg-deep); color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       font-size: 14px; line-height: 1.4;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden; -webkit-tap-highlight-color: transparent;
     }
-    body {
-      display: flex; flex-direction: column;
-      padding: var(--sat) var(--sar) var(--sab) var(--sal);
-    }
+    body { display: flex; flex-direction: column; }
 
-    /* Utilitaires */
     .hidden { display: none !important; }
     .flex { display: flex; }
     .flex-col { display: flex; flex-direction: column; }
@@ -82,13 +64,10 @@
     .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .grid-13 { grid-template-columns: repeat(13, minmax(0, 1fr)); }
     .tabular { font-variant-numeric: tabular-nums; }
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .text-center { text-align: center; }
-    .text-left { text-align: left; }
-    .text-right { text-align: right; }
     .font-bold { font-weight: 700; }
     .font-extrabold { font-weight: 800; }
     .text-xs { font-size: 12px; }
@@ -106,12 +85,10 @@
     .text-dim { color: var(--text-dim); }
     .mt-1 { margin-top: 4px; }
     .mt-2 { margin-top: 8px; }
-    .mt-3 { margin-top: 12px; }
     .mb-1 { margin-bottom: 4px; }
-    .mb-2 { margin-bottom: 8px; }
     .rounded { border-radius: 8px; }
 
-    /* Boutons (cibles tactiles >= 44px) */
+    /* Touch-friendly targets >= 44px */
     button, a.btn {
       font-family: inherit; cursor: pointer;
       border: 1px solid var(--border-soft);
@@ -158,23 +135,19 @@
     }
 
     input[type="text"], input[type="password"], input[type="number"], select, textarea {
-      font-family: inherit;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
+      font-family: inherit; background: rgba(0,0,0,0.45);
+      border: 1px solid var(--border-soft); color: var(--text-main);
       border-radius: 10px; padding: 8px 10px; font-size: 13px;
       min-height: 44px; outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--emerald-bright); }
+    input:focus, select:focus { border-color: var(--emerald-bright); }
     input[type="range"] { width: 100%; accent-color: var(--gold); height: 22px; }
     input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--emerald); }
 
-    /* Conteneurs */
     .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 10px 12px; }
     .panel {
       background: var(--bg-felt); border: 1px solid var(--border-dim);
-      border-radius: 16px; padding: 14px;
-      box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+      border-radius: 16px; padding: 14px; box-shadow: 0 8px 28px rgba(0,0,0,0.45);
     }
     .subpanel {
       background: var(--bg-panel); border: 1px solid rgba(255,255,255,0.09);
@@ -182,23 +155,26 @@
     }
     .badge {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 8px; border-radius: 999px;
-      font-size: 11px; font-weight: 700;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.14); color: var(--text-muted);
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: var(--text-muted);
     }
     .badge-gold { background: rgba(234,179,8,0.16); border-color: var(--border-gold); color: var(--gold-soft); }
     .badge-emerald { background: rgba(16,185,129,0.16); border-color: rgba(52,211,153,0.4); color: #a7f3d0; }
     .badge-amber { background: rgba(245,158,11,0.18); border-color: rgba(251,191,36,0.45); color: #fde68a; }
     .badge-danger { background: rgba(239,68,68,0.18); border-color: rgba(248,113,113,0.45); color: #fecaca; }
 
-    /* Header sticky */
+    /* Top reminder banner */
+    .top-reminder {
+      background: rgba(120, 53, 15, 0.6);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 6px 12px; font-size: 12px; color: #fef3c7; text-align: center;
+    }
+
+    /* Sticky Header */
     header.app-header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(6, 26, 20, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-gold);
-      padding: 8px 12px;
+      background: rgba(6, 26, 20, 0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-gold); padding: 8px 12px;
     }
     .logo-box {
       width: 38px; height: 38px; border-radius: 11px;
@@ -206,12 +182,11 @@
       display: flex; align-items: center; justify-content: center;
       color: var(--gold); font-weight: 800; font-size: 15px; flex-shrink: 0;
     }
-    .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    /* Feutrine Poker Ovale */
+    /* Oval Emerald Poker Felt */
     .poker-felt {
-      position: relative; width: 100%; max-width: 1000px;
-      min-height: 410px; margin: 6px auto; border-radius: 999px;
+      position: relative; width: 100%; max-width: 1000px; min-height: 410px;
+      margin: 6px auto; border-radius: 999px;
       background: radial-gradient(ellipse at center, #114435 0%, #0a2a20 58%, #051610 100%);
       border: 3px solid #d4a64a;
       box-shadow: inset 0 0 65px rgba(0,0,0,0.72), inset 0 0 0 2px rgba(234,179,8,0.22), 0 18px 46px rgba(0,0,0,0.78);
@@ -221,8 +196,7 @@
     .seat-box {
       pointer-events: auto; position: absolute; width: 104px;
       transform: translate(-50%, -50%);
-      background: rgba(6, 22, 17, 0.94);
-      border: 1.5px solid rgba(255,255,255,0.2);
+      background: rgba(6, 22, 17, 0.94); border: 1.5px solid rgba(255,255,255,0.2);
       border-radius: 12px; padding: 5px 6px; text-align: center;
       box-shadow: 0 6px 16px rgba(0,0,0,0.6); cursor: pointer;
     }
@@ -230,10 +204,10 @@
     .seat-box.hero { border-color: rgba(52,211,153,0.85); }
     .seat-box.folded { opacity: 0.42; }
 
-    /* Jetons physiques Mallette 300 */
+    /* Mallette 300 Chips */
     .chip-dot {
       display: inline-block; width: 10px; height: 10px; border-radius: 999px;
-      border: 2px dashed rgba(255,255,255,0.75); box-shadow: 0 1px 2px rgba(0,0,0,0.5); flex-shrink: 0;
+      border: 2px dashed rgba(255,255,255,0.75); flex-shrink: 0;
     }
     .chip-white { background: #f8fafc; border-color: #475569; }
     .chip-red   { background: #dc2626; border-color: #fecaca; }
@@ -247,11 +221,10 @@
       font-size: 10px; color: #e2e8f0;
     }
 
-    /* Cartes à jouer 4 couleurs */
+    /* Playing Cards */
     .playing-card {
-      background: #f8fafc; color: #0f172a;
-      border-radius: 8px; border: 1px solid #cbd5e1;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+      background: #f8fafc; color: #0f172a; border-radius: 8px;
+      border: 1px solid #cbd5e1; box-shadow: 0 4px 10px rgba(0,0,0,0.45);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       font-weight: 800; line-height: 1; user-select: none;
     }
@@ -259,9 +232,9 @@
     .card-sm { width: 34px; height: 46px; font-size: 12px; }
     .card-xs { width: 28px; height: 38px; font-size: 11px; border-radius: 6px; }
     .card-empty {
-      border: 2px dashed rgba(255,255,255,0.3);
-      background: rgba(0,0,0,0.28); color: rgba(255,255,255,0.55);
-      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      border: 2px dashed rgba(255,255,255,0.3); background: rgba(0,0,0,0.28);
+      color: rgba(255,255,255,0.55); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
     }
     .suit-s { color: #0f172a; }
     .suit-h { color: #dc2626; }
@@ -270,60 +243,34 @@
     .suit-2c-black { color: #0f172a; }
     .suit-2c-red { color: #dc2626; }
 
-    /* Matrice GTO 13×13 */
+    /* GTO 13x13 Matrix */
     .gto-matrix {
-      display: grid;
-      grid-template-columns: repeat(13, minmax(0, 1fr));
-      gap: 2px;
-      width: 100%;
-      max-width: 560px;
-      margin: 0 auto;
+      display: grid; grid-template-columns: repeat(13, minmax(0, 1fr));
+      gap: 2px; width: 100%; max-width: 560px; margin: 0 auto;
     }
     .gto-cell {
-      aspect-ratio: 1 / 1;
-      min-height: 26px;
-      border-radius: 4px;
-      border: 1px solid rgba(255,255,255,0.14);
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #fff;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+      aspect-ratio: 1 / 1; min-height: 26px; border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.14); font-size: 9.5px; font-weight: 800;
+      color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.85);
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; padding: 0;
-      user-select: none;
+      cursor: pointer; padding: 0; user-select: none;
     }
     .gto-cell.selected { outline: 2px solid #fde047; outline-offset: -1px; z-index: 2; }
     .gto-cell.empty { opacity: 0.25; }
-    .gto-swatch {
-      display: inline-block; width: 12px; height: 12px; border-radius: 3px;
-      border: 1px solid rgba(255,255,255,0.28); flex-shrink: 0;
-    }
+    .gto-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.28); }
 
-    /* Tableaux Équités & Matchups */
+    /* Tables & Bars */
     .data-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table.data-table {
-      width: 100%; border-collapse: collapse; font-size: 12px; min-width: 540px;
-    }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 540px; }
     table.data-table th {
-      text-align: left; padding: 8px 10px;
-      background: rgba(0,0,0,0.35); color: var(--gold-soft);
-      border-bottom: 1px solid var(--border-gold); font-weight: 800; white-space: nowrap;
+      text-align: left; padding: 8px 10px; background: rgba(0,0,0,0.35);
+      color: var(--gold-soft); border-bottom: 1px solid var(--border-gold); font-weight: 800; white-space: nowrap;
     }
-    table.data-table td {
-      padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,0.07);
-      color: var(--text-main); vertical-align: middle;
-    }
-    table.data-table tr:hover td { background: rgba(255,255,255,0.04); }
-
-    /* Barres de progression & équité */
-    .bar-track {
-      width: 100%; height: 10px; border-radius: 999px;
-      background: rgba(0,0,0,0.5); overflow: hidden; display: flex;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
+    table.data-table td { padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,0.07); vertical-align: middle; }
+    .bar-track { width: 100%; height: 10px; border-radius: 999px; background: rgba(0,0,0,0.5); overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
     .bar-fill { height: 100%; transition: width 180ms ease; }
 
-    /* Modales */
+    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 50;
       background: rgba(2, 10, 8, 0.84); backdrop-filter: blur(4px);
@@ -332,103 +279,92 @@
     .modal-card {
       width: 100%; max-width: 720px; max-height: 92vh;
       background: var(--bg-felt); border: 1.5px solid var(--border-gold);
-      border-radius: 18px; padding: 14px;
-      display: flex; flex-direction: column; gap: 10px; overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+      border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.85);
     }
     .modal-scroll { overflow-y: auto; flex: 1 1 auto; padding-right: 4px; }
 
-    /* Caméra plein écran — Correctif #1 : .cam-viewport fermé proprement */
+    /* Full-Card RGB Camera Modal */
     .cam-modal {
       position: fixed; inset: 0; z-index: 55;
       background: #030a08; display: flex; flex-direction: column;
     }
     .cam-viewport {
-      position: relative; flex: 1 1 auto; min-height: 220px;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; background: #000;
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
     }
     #cam-video {
       width: 100%; height: 100%; object-fit: cover;
       transform: none; transition: transform 120ms ease;
     }
     #cam-video.is-mirrored { transform: scaleX(-1); }
-    .blind-overlay {
-      position: absolute; inset: 0; z-index: 10;
-      background: rgba(3, 12, 9, 0.65);
-      backdrop-filter: blur(36px); -webkit-backdrop-filter: blur(36px);
-      pointer-events: none;
-    }
     .aim-box {
       position: absolute; z-index: 20; pointer-events: none;
-      width: 44%; max-width: 200px; aspect-ratio: 2 / 3;
-      border-radius: 16px; border: 3px dashed rgba(148,163,184,0.85);
-      display: flex; flex-direction: column; justify-content: space-between; padding: 6px;
+      width: 58%; max-width: 240px; aspect-ratio: 2 / 3;
+      border-radius: 18px; border: 3px dashed rgba(148,163,184,0.85);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 8px;
       transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
     }
-    .aim-idle { border-color: rgba(148,163,184,0.8); border-style: dashed; background: transparent; }
+    .aim-idle { border-color: rgba(148,163,184,0.85); background: transparent; }
     .aim-amber {
       border-color: #f59e0b; border-style: dashed;
-      box-shadow: 0 0 24px 3px rgba(245,158,11,0.5), inset 0 0 18px rgba(245,158,11,0.16);
-      background: rgba(245,158,11,0.08);
+      box-shadow: 0 0 24px 3px rgba(245,158,11,0.5); background: rgba(245,158,11,0.06);
     }
     .aim-green {
       border-color: #10b981; border-style: solid;
-      box-shadow: 0 0 36px 6px rgba(16,185,129,0.75), inset 0 0 28px rgba(16,185,129,0.28);
-      background: rgba(16,185,129,0.18);
+      box-shadow: 0 0 36px 6px rgba(16,185,129,0.72); background: rgba(16,185,129,0.14);
     }
-    .pixelated { image-rendering: pixelated; image-rendering: crisp-edges; }
 
-    /* Grille calibration 52 / 13R+4E */
-    .calib-grid-tile {
+    /* Multi-photo Bank Tiles */
+    .bank-card {
       background: var(--bg-panel); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px; padding: 5px;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      cursor: pointer; text-align: center;
+      border-radius: 10px; padding: 6px; display: flex; flex-direction: column; gap: 4px;
     }
-    .calib-grid-tile.done { border-color: rgba(16,185,129,0.65); background: rgba(16,185,129,0.08); }
-    .calib-grid-tile.selected { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(234,179,8,0.4); }
-    .thumb-strip { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; min-height: 22px; }
-    .thumb-img { width: 20px; height: 26px; object-fit: cover; border-radius: 3px; border: 1px solid rgba(255,255,255,0.25); }
+    .bank-card.selected { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(234,179,8,0.35); }
+    .thumb-wrap { position: relative; display: inline-block; }
+    .thumb-img { width: 34px; height: 50px; object-fit: cover; border-radius: 5px; border: 1px solid rgba(255,255,255,0.3); display: block; }
+    .thumb-del {
+      position: absolute; top: -5px; right: -5px; min-height: 18px !important; height: 18px; width: 18px;
+      padding: 0 !important; border-radius: 999px; font-size: 10px; background: #dc2626 !important; color: #fff !important; border: 1px solid #fff !important;
+    }
 
-    /* Toast & Consentement CNIL */
+    /* Toast & CNIL Banner */
     #toast {
       position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
       z-index: 80; max-width: 92vw; padding: 10px 16px; border-radius: 12px;
-      background: #0d3226; border: 1.5px solid var(--gold);
-      color: #fff; font-weight: 700; font-size: 13px;
+      background: #0d3226; border: 1.5px solid var(--gold); color: #fff; font-weight: 700; font-size: 13px;
       box-shadow: 0 12px 32px rgba(0,0,0,0.75); text-align: center;
     }
     #consent-banner {
       position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 65;
-      max-width: 820px; margin: 0 auto;
-      background: rgba(10, 36, 28, 0.98); border: 1.5px solid var(--border-gold);
-      border-radius: 16px; padding: 14px;
+      max-width: 820px; margin: 0 auto; background: rgba(10,36,28,0.98);
+      border: 1.5px solid var(--border-gold); border-radius: 16px; padding: 14px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.85);
     }
-
     footer.app-footer {
       margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);
       background: #051410; padding: 10px 14px; font-size: 11px; color: var(--text-dim);
     }
-    .footer-link {
-      background: none; border: none; padding: 2px 4px; min-height: 28px;
-      font-size: 11px; color: var(--text-dim); font-weight: 500;
-    }
+    .footer-link { background: none; border: none; padding: 2px 4px; min-height: 28px; font-size: 11px; color: var(--text-dim); }
     .footer-link:hover { color: var(--gold-soft); text-decoration: underline; background: none; }
 
     @media (min-width: 720px) {
       .seat-box { width: 126px; padding: 6px 8px; }
       .poker-felt { min-height: 450px; padding: 32px; }
       .sm-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sm-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .sm-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .gto-cell { font-size: 11px; min-height: 32px; }
       .hide-mobile { display: inline; }
     }
     @media (max-width: 719px) {
       .hide-mobile { display: none; }
-      .sm-grid-2, .sm-grid-3 { grid-template-columns: 1fr; }
+      .sm-grid-2 { grid-template-columns: 1fr; }
       .sm-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     pre.audit-pre {
@@ -440,7 +376,12 @@
 </head>
 <body>
 
-  <!-- EN-TÊTE STICKY ÉPURÉ (sans lien Admin visible) -->
+  <!-- Top Reminder Banner -->
+  <div id="top-reminder" class="top-reminder">
+    ⚠️ Mode éducatif hors argent réel — Caméra arrière strictement non inversée • Calibrez les banques <strong>Couleurs</strong> et <strong>Hauteurs</strong> en RGB réel pour le mode Test 2 étapes.
+  </div>
+
+  <!-- Sticky Dark Emerald Header -->
   <header class="app-header">
     <div class="container flex flex-wrap items-center justify-between gap-2" style="padding:0;">
       <div class="flex items-center gap-2 min-w-0">
@@ -456,32 +397,27 @@
         </div>
       </div>
 
-      <!-- Navigation principale : 3 onglets exactement -->
-      <nav class="nav-tabs" aria-label="Navigation principale">
+      <nav class="flex gap-1.5 flex-wrap" aria-label="Navigation principale">
         <button id="tab-btn-table" type="button" data-main-tab="table" class="main-tab-btn btn-sm tab-active">♠ Table Live</button>
-        <button id="tab-btn-calc" type="button" data-main-tab="calc" class="main-tab-btn btn-sm">📊 Calculateur EV/Ranges</button>
+        <button id="tab-btn-calc" type="button" data-main-tab="calc" class="main-tab-btn btn-sm">📊 EV / Ranges</button>
         <button id="tab-btn-eq" type="button" data-main-tab="eq" class="main-tab-btn btn-sm">⚖️ Équités &amp; Matchups</button>
       </nav>
 
       <div class="flex items-center gap-1.5 flex-wrap">
-        <button id="btn-open-account" type="button" class="btn-emerald btn-sm" aria-label="Compte et coffre-fort chiffré">
-          🔐 <span class="hide-mobile">Compte</span>
-        </button>
-        <button id="btn-open-settings" type="button" class="btn-gold btn-sm" aria-label="Réglages de la table">
-          ⚙️ <span class="hide-mobile">Réglages</span>
-        </button>
+        <button id="btn-hdr-bb-toggle" type="button" class="btn-sm" title="Afficher mon tapis en BB uniquement">BB Only</button>
+        <button id="btn-open-calib" type="button" class="btn-emerald btn-sm">📷 Caméra</button>
+        <button id="btn-open-account" type="button" class="btn-sm" aria-label="Coffre-fort local">🔐</button>
+        <button id="btn-open-settings" type="button" class="btn-gold btn-sm" aria-label="Réglages">⚙️</button>
       </div>
     </div>
   </header>
 
   <main class="container flex-1 flex-col gap-3">
 
-    <!-- =================================================================
-         ONGLET 1 : TABLE LIVE
-         ================================================================= -->
+    <!-- ================================================================
+         TAB 1 : TABLE LIVE
+         ================================================================ -->
     <section id="view-table" class="flex-col gap-3">
-
-      <!-- Barre de contrôle : Préréglage tapis de départ + Option tapis uniquement en BB + Croupier -->
       <div class="panel flex-col gap-2" style="padding:10px 12px;">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs min-w-0">
@@ -489,13 +425,12 @@
             <span id="dealer-text">Placez SB / BB, distribuez 2 cartes et jouez rue par rue.</span>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
-            <button id="btn-open-calib" type="button" class="btn-emerald btn-xs">📷 Caméra &amp; Calibration</button>
             <button id="btn-undo" type="button" class="btn-xs" disabled>↶ Annuler</button>
             <button id="btn-next-hand" type="button" class="btn-gold btn-xs">Main suivante →</button>
           </div>
         </div>
 
-        <!-- Option A : Afficher mon tapis uniquement en BB -->
+        <!-- Hero Stack BB-Only Toggle Bar -->
         <div class="flex flex-wrap items-center justify-between gap-2" style="border-top:1px solid rgba(255,255,255,0.08);padding-top:8px;">
           <label class="flex items-center gap-2 text-xs text-muted" style="cursor:pointer;">
             <input id="opt-hero-bb-only-bar" type="checkbox" />
@@ -508,26 +443,26 @@
           </div>
         </div>
 
-        <!-- Option B : Préréglage du tapis de départ pour tous les joueurs -->
+        <!-- Global Starting Stack Preset -->
         <div class="subpanel flex flex-wrap items-center justify-between gap-2" style="padding:8px 10px;">
-          <span class="text-xs font-bold text-gold-soft">Préréglage du tapis de départ (tous les joueurs) :</span>
+          <span class="text-xs font-bold text-gold-soft">Tapis de départ (tous les joueurs) :</span>
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" data-preset-stack="20" class="stack-preset-btn btn-xs">20 BB</button>
             <button type="button" data-preset-stack="50" class="stack-preset-btn btn-xs">50 BB</button>
             <button type="button" data-preset-stack="100" class="stack-preset-btn btn-xs btn-gold">100 BB</button>
             <button type="button" data-preset-stack="150" class="stack-preset-btn btn-xs">150 BB</button>
             <button type="button" data-preset-stack="200" class="stack-preset-btn btn-xs">200 BB</button>
-            <input id="preset-stack-input" type="number" min="1" step="1" value="100" aria-label="Tapis de départ personnalisé" style="width:74px;min-height:30px;padding:3px 6px;font-size:12px;" />
-            <select id="preset-stack-unit" aria-label="Unité tapis de départ" style="min-height:30px;padding:3px 6px;font-size:12px;">
+            <input id="preset-stack-input" type="number" min="1" step="1" value="100" style="width:74px;min-height:30px;padding:3px 6px;font-size:12px;" />
+            <select id="preset-stack-unit" style="min-height:30px;padding:3px 6px;font-size:12px;">
               <option value="bb">BB</option>
               <option value="chips">Jetons</option>
             </select>
-            <button id="btn-apply-start-stack" type="button" class="btn-emerald-solid btn-xs">Appliquer à tous les joueurs</button>
+            <button id="btn-apply-start-stack" type="button" class="btn-emerald-solid btn-xs">Appliquer à tous</button>
           </div>
         </div>
       </div>
 
-      <!-- Feutrine ovale -->
+      <!-- Oval Felt -->
       <div class="poker-felt">
         <div class="flex-col items-center justify-center gap-2 text-center" style="z-index:5;max-width:440px;width:100%;">
           <div class="subpanel" style="background:rgba(0,0,0,0.55);border-color:var(--border-gold);padding:6px 14px;">
@@ -549,11 +484,10 @@
             <button id="btn-scan-hero" type="button" class="btn-emerald btn-sm">📷 Scanner</button>
           </div>
         </div>
-
         <div id="seats-layer" class="seats-layer"></div>
       </div>
 
-      <!-- Panneau d'action contextuel -->
+      <!-- Action Panel -->
       <div class="panel flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -589,10 +523,9 @@
           </div>
         </div>
 
-        <!-- Historique séquentiel des actions par street -->
         <div class="subpanel">
           <div class="flex items-center justify-between mb-1">
-            <span class="text-2xs font-bold text-dim" style="text-transform:uppercase;">Historique séquentiel des actions (connecté au moteur de ranges)</span>
+            <span class="text-2xs font-bold text-dim" style="text-transform:uppercase;">Historique séquentiel (actionLog → EV/Ranges)</span>
             <button id="btn-jump-calc-range" type="button" class="btn-xs btn-emerald">Analyser les ranges →</button>
           </div>
           <div id="action-log" class="tabular text-xs text-muted" style="max-height:140px;overflow-y:auto;"></div>
@@ -600,23 +533,22 @@
       </div>
     </section>
 
-    <!-- =================================================================
-         ONGLET 2 : CALCULATEUR EV / RANGES (COULEURS GTO + DYNAMIQUE)
-         ================================================================= -->
+    <!-- ================================================================
+         TAB 2 : EV / RANGES (STANDARD GTO COLORS)
+         ================================================================ -->
     <section id="view-calc" class="hidden flex-col gap-3">
       <div class="panel flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 style="margin:0;" class="text-lg font-extrabold text-gold-soft">Calculateur EV &amp; Ranges Dynamiques (GTO)</h2>
-            <div class="text-xs text-dim">Adaptation automatique selon la position, les relances précédentes, les sizings, la profondeur en BB, le board et les blockers.</div>
+            <h2 style="margin:0;" class="text-lg font-extrabold text-gold-soft">EV &amp; Ranges Dynamiques (Couleurs GTO)</h2>
+            <div class="text-xs text-dim">Adaptation automatique selon la position, les relances précédentes (<code>actionLog</code>), la profondeur en BB et les blockers.</div>
           </div>
-          <button id="btn-sync-from-table" type="button" class="btn-emerald btn-sm">↺ Synchroniser avec Table Live</button>
+          <button id="btn-sync-from-table" type="button" class="btn-emerald btn-sm">↺ Synchroniser Table Live</button>
         </div>
 
-        <!-- Contrôles du scénario -->
         <div class="grid sm-grid-4 gap-2">
           <div class="subpanel flex-col gap-1">
-            <label for="rc-actor" class="text-2xs font-bold text-dim">Acteur / Siège analysé</label>
+            <label for="rc-actor" class="text-2xs font-bold text-dim">Acteur analysé</label>
             <select id="rc-actor"></select>
           </div>
           <div class="subpanel flex-col gap-1">
@@ -631,13 +563,13 @@
           <div class="subpanel flex-col gap-1">
             <label for="rc-spot" class="text-2xs font-bold text-dim">Contexte préflop</label>
             <select id="rc-spot">
-              <option value="auto">Auto (selon Table Live)</option>
-              <option value="rfi">Unopened (First-In / RFI)</option>
+              <option value="auto">Auto (selon actionLog)</option>
+              <option value="rfi">Unopened (RFI)</option>
               <option value="vs-limp">Face à Limp(s)</option>
-              <option value="vs-open">Face à un Open Raise</option>
+              <option value="vs-open">Face à Open Raise</option>
               <option value="vs-squeeze">Face à Open + Call(s)</option>
-              <option value="vs-3bet">Face à un 3-Bet</option>
-              <option value="vs-4bet">Face à un 4-Bet+ / All-in</option>
+              <option value="vs-3bet">Face à 3-Bet</option>
+              <option value="vs-4bet">Face à 4-Bet+ / All-in</option>
             </select>
           </div>
           <div class="subpanel flex-col gap-1">
@@ -655,51 +587,43 @@
           </div>
         </div>
 
-        <!-- Résumé exact de la ligne d'action active -->
         <div class="subpanel flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border-gold);">
-          <div class="text-xs">
-            <span class="text-gold font-extrabold">Ligne active :</span>
-            <span id="rc-action-line" class="text-main font-bold">UTG Open 2.5 BB</span>
-          </div>
+          <div class="text-xs"><span class="text-gold font-extrabold">Ligne active :</span> <span id="rc-action-line" class="font-bold">—</span></div>
           <div class="flex flex-wrap gap-2 text-xs tabular">
             <span class="badge badge-gold">Prof. eff. : <strong id="rc-eff-depth">100 BB</strong></span>
-            <span class="badge badge-emerald">Combos : <strong id="rc-combos-count">0 / 1326 (0%)</strong></span>
+            <span class="badge badge-emerald">Combos : <strong id="rc-combos-count">0 / 1326</strong></span>
           </div>
         </div>
 
-        <!-- Légende GTO standard -->
         <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
-          <span class="flex items-center gap-1.5"><span class="gto-swatch" style="background:var(--gto-allin);"></span>All-in / 4-Bet+ (#7f1d1d)</span>
-          <span class="flex items-center gap-1.5"><span class="gto-swatch" style="background:var(--gto-raise);"></span>Raise / Open / 3-Bet (#dc2626)</span>
-          <span class="flex items-center gap-1.5"><span class="gto-swatch" style="background:var(--gto-call);"></span>Call / Limp / Check (#16a34a)</span>
-          <span class="flex items-center gap-1.5"><span class="gto-swatch" style="background:var(--gto-fold);"></span>Fold (#1d4ed8)</span>
+          <span class="flex items-center gap-1.5"><span class="gto-swatch" style="background:var(--gto-allin);"></span>All-in / 3B+ / 4B+ (#7f1d1d)</span>
+          <span class="flex items-center gap-1.5"><span class="gto-swatch" style="background:var(--gto-raise);"></span>Raise / Open (#dc2626)</span>
+          <span class="flex items-center gap-1.5"><span class="gto-swatch" style="background:var(--gto-call);"></span>Call / Limp (#16a34a)</span>
+          <span class="flex items-center gap-1.5"><span class="gto-swatch" style="background:var(--gto-fold);"></span>Fold / Check (#1d4ed8)</span>
         </div>
 
         <div class="grid sm-grid-2 gap-3 items-start">
-          <!-- Grille 13×13 GTO -->
           <div class="subpanel flex-col gap-2">
             <div id="gto-matrix" class="gto-matrix"></div>
             <div id="gto-cell-detail" class="subpanel text-xs text-center tabular" style="background:rgba(0,0,0,0.4);">
-              Cliquez ou survolez une cellule (ex. <strong>AKs</strong>) pour voir ses fréquences exactes.
+              Cliquez sur une cellule (ex. <strong>AKs</strong>) pour voir ses fréquences exactes.
             </div>
           </div>
 
-          <!-- Répartition par force + EV / Pot Odds / SPR / MDF + Monte Carlo vs Range -->
           <div class="flex-col gap-3">
             <div class="subpanel flex-col gap-2">
-              <div class="text-sm font-bold text-gold-soft">Répartition des combos survivants (Post-flop / Préflop)</div>
+              <div class="text-sm font-bold text-gold-soft">Répartition des combos survivants</div>
               <div id="rc-strength-bars" class="flex-col gap-1.5 text-xs tabular"></div>
             </div>
-
             <div class="subpanel flex-col gap-2">
               <div class="text-sm font-bold text-emerald">Indicateurs EV / SPR / MDF / Pot Odds</div>
               <div class="grid grid-2 gap-2 text-xs tabular">
-                <div class="subpanel" style="padding:6px 8px;"><div class="text-dim">Pot Odds (cote)</div><div id="ev-pot-odds" class="text-base font-extrabold text-gold-soft">—</div></div>
-                <div class="subpanel" style="padding:6px 8px;"><div class="text-dim">SPR (Stack/Pot)</div><div id="ev-spr" class="text-base font-extrabold">—</div></div>
-                <div class="subpanel" style="padding:6px 8px;"><div class="text-dim">MDF (Défense min)</div><div id="ev-mdf" class="text-base font-extrabold text-emerald">—</div></div>
-                <div class="subpanel" style="padding:6px 8px;"><div class="text-dim">Équité Hero vs Range</div><div id="ev-hero-eq" class="text-base font-extrabold text-emerald">—</div></div>
+                <div class="subpanel" style="padding:6px 8px;"><div class="text-dim">Pot Odds</div><div id="ev-pot-odds" class="text-base font-extrabold text-gold-soft">—</div></div>
+                <div class="subpanel" style="padding:6px 8px;"><div class="text-dim">SPR</div><div id="ev-spr" class="text-base font-extrabold">—</div></div>
+                <div class="subpanel" style="padding:6px 8px;"><div class="text-dim">MDF</div><div id="ev-mdf" class="text-base font-extrabold text-emerald">—</div></div>
+                <div class="subpanel" style="padding:6px 8px;"><div class="text-dim">Équité Hero</div><div id="ev-hero-eq" class="text-base font-extrabold text-emerald">—</div></div>
               </div>
-              <button id="btn-calc-ev-mc" type="button" class="btn-primary btn-sm w-full">⚡ Calculer l'équité Hero vs Range survivante (Monte Carlo)</button>
+              <button id="btn-calc-ev-mc" type="button" class="btn-primary btn-sm w-full">⚡ Monte Carlo Hero vs Range survivante</button>
               <div id="ev-result-line" class="text-xs text-muted tabular"></div>
             </div>
           </div>
@@ -707,33 +631,29 @@
       </div>
     </section>
 
-    <!-- =================================================================
-         ONGLET 3 : ÉQUITÉS & MATCHUPS (TABLEAUX + COMPARATEUR 2→5 MAINS)
-         ================================================================= -->
+    <!-- ================================================================
+         TAB 3 : ÉQUITÉS & MATCHUPS (2-5 HANDS + 12 DRAWS + 14 MATCHUPS)
+         ================================================================ -->
     <section id="view-eq" class="hidden flex-col gap-3">
-
-      <!-- 3.1 Comparateur interactif Main vs Main (2 à 5 mains simultanées) -->
       <div class="panel flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 style="margin:0;" class="text-lg font-extrabold text-gold-soft">Calculateur Main vs Main (2 à 5 mains)</h2>
-            <div class="text-xs text-dim">Sélectionnez les cartes exactes de chaque main (zéro doublon) et lancez une simulation Monte Carlo hors-ligne.</div>
+            <h2 style="margin:0;" class="text-lg font-extrabold text-gold-soft">Comparateur Main vs Main (2 à 5 mains)</h2>
+            <div class="text-xs text-dim">Sélectionnez 2 à 5 mains et un board optionnel (zéro doublon) puis lancez Monte Carlo.</div>
           </div>
           <div class="flex flex-wrap gap-1.5">
-            <button id="eq-add-hand" type="button" class="btn-emerald btn-sm">+ Ajouter une main</button>
+            <button id="eq-add-hand" type="button" class="btn-emerald btn-sm">+ Main</button>
             <button id="eq-preset-aakk" type="button" class="btn-xs">AA vs KK</button>
             <button id="eq-preset-flip" type="button" class="btn-xs">88 vs AKs</button>
             <button id="eq-preset-3way" type="button" class="btn-xs">3-Way</button>
-            <button id="eq-preset-5way" type="button" class="btn-xs">5-Way Chaos</button>
+            <button id="eq-preset-5way" type="button" class="btn-xs">5-Way</button>
             <button id="eq-random-hands" type="button" class="btn-xs btn-gold">🎲 Aléatoire</button>
             <button id="eq-clear-hands" type="button" class="btn-xs btn-danger">Effacer</button>
           </div>
         </div>
 
-        <!-- Cartes des mains 1 à 5 -->
         <div id="eq-hands-container" class="grid sm-grid-2 gap-2"></div>
 
-        <!-- Option dépliable Board (Flop / Turn / River) -->
         <div class="subpanel flex-col gap-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <button id="eq-toggle-board" type="button" class="btn-xs btn-gold">▼ Board optionnel (Flop / Turn / River)</button>
@@ -745,16 +665,12 @@
           </div>
         </div>
 
-        <!-- Contrôles de simulation Monte Carlo -->
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <label for="eq-iterations" class="text-xs text-dim">Précision :</label>
-            <select id="eq-iterations" style="min-height:36px;padding:4px 8px;font-size:12px;">
-              <option value="10000">10 000 itérations (Rapide)</option>
-              <option value="25000" selected>25 000 itérations (Équilibré)</option>
-              <option value="50000">50 000 itérations (Précis)</option>
-            </select>
-          </div>
+          <select id="eq-iterations" style="min-height:36px;padding:4px 8px;font-size:12px;">
+            <option value="10000">10 000 itérations</option>
+            <option value="25000" selected>25 000 itérations</option>
+            <option value="50000">50 000 itérations</option>
+          </select>
           <button id="eq-run-mc" type="button" class="btn-primary">⚡ Calculer l'équité du matchup</button>
         </div>
 
@@ -762,48 +678,27 @@
           <div class="bar-track"><div id="eq-progress-bar" class="bar-fill" style="width:0%;background:var(--gold);"></div></div>
           <div id="eq-progress-text" class="text-2xs text-dim tabular">Calcul en cours…</div>
         </div>
-
-        <!-- Résultats par main -->
         <div id="eq-results-container" class="flex-col gap-2"></div>
       </div>
 
-      <!-- 3.2 Tableau des équités des tirages courants (formules combinatoires exactes) -->
       <div class="panel flex-col gap-2">
-        <h3 style="margin:0;" class="text-base font-extrabold text-gold-soft">Tableau des équités des tirages courants (Draws)</h3>
-        <div class="text-xs text-dim">Formules exactes : Flop→Turn sur <strong>47 cartes</strong>, Turn→River sur <strong>46 cartes</strong>, Flop→River = <code>1 − ((47−outs)/47 × (46−outs)/46)</code>.</div>
+        <h3 style="margin:0;" class="text-base font-extrabold text-gold-soft">Tableau des 12 tirages courants (Draws)</h3>
         <div class="data-table-wrap">
           <table class="data-table tabular">
             <thead>
-              <tr>
-                <th>Tirage</th>
-                <th>Outs</th>
-                <th>Flop → Turn (1 carte)</th>
-                <th>Turn → River (1 carte)</th>
-                <th>Flop → River (2 cartes)</th>
-                <th>Cote (Turn)</th>
-                <th>Règle 4/2</th>
-              </tr>
+              <tr><th>Tirage</th><th>Outs</th><th>Flop→Turn (1)</th><th>Turn→River (1)</th><th>Flop→River (2)</th><th>Cote (Turn)</th><th>Règle 4/2</th></tr>
             </thead>
             <tbody id="draws-table-body"></tbody>
           </table>
         </div>
-        <div class="text-2xs text-muted">Note : <strong>Backdoor Flush Draw</strong> ≈ <strong>4,2%</strong> sur 2 cartes (<code>10/47 × 9/46 = 4,16%</code>).</div>
       </div>
 
-      <!-- 3.3 Tableau des matchups préflop courants -->
       <div class="panel flex-col gap-2">
-        <h3 style="margin:0;" class="text-base font-extrabold text-gold-soft">Matchups Préflop courants</h3>
+        <h3 style="margin:0;" class="text-base font-extrabold text-gold-soft">Tableau des 14 matchups préflop courants</h3>
         <div class="data-table-wrap">
           <table class="data-table tabular">
             <thead>
-              <tr>
-                <th>Matchup</th>
-                <th>Exemple concret</th>
-                <th>Équité Main 1</th>
-                <th>Équité Main 2</th>
-                <th>Partage</th>
-                <th>Action</th>
-              </tr>
+              <tr><th>Matchup</th><th>Exemple</th><th>Main 1</th><th>Main 2</th><th>Partage</th><th>Action</th></tr>
             </thead>
             <tbody id="matchups-table-body"></tbody>
           </table>
@@ -811,75 +706,58 @@
       </div>
     </section>
 
-    <!-- =================================================================
-         ROUTE ISOLÉE #/admin (ABSENTE DE LA NAVIGATION PUBLIQUE)
-         ================================================================= -->
-    <section id="admin-view" class="hidden panel flex-col gap-4" style="border-color:var(--gold);">
-      <div class="flex flex-wrap items-center justify-between gap-2" style="border-bottom:1px solid var(--border-soft);padding-bottom:10px;">
+    <!-- ================================================================
+         HIDDEN BACK-OFFICE ROUTE #/admin
+         ================================================================ -->
+    <section id="admin-view" class="hidden panel flex-col gap-3" style="border-color:var(--gold);">
+      <div class="flex flex-wrap items-center justify-between gap-2" style="border-bottom:1px solid var(--border-soft);padding-bottom:8px;">
         <div>
-          <h2 style="margin:0;" class="text-lg font-extrabold text-gold-soft">Back-Office Administrateur (#/admin)</h2>
-          <div class="text-xs text-dim">Accès isolé — aucune donnée privée en clair (blobs chiffrés Zero-Knowledge uniquement).</div>
+          <h2 style="margin:0;" class="text-lg font-extrabold text-gold-soft">Back-Office Admin (#/admin)</h2>
+          <div class="text-xs text-dim">Route isolée — blobs chiffrés Zero-Knowledge uniquement.</div>
         </div>
-        <a href="#/" class="btn btn-sm">← Retour à l'application</a>
+        <a href="#/" class="btn btn-sm">← Retour</a>
       </div>
-
       <div class="grid sm-grid-2 gap-3">
+        <div id="admin-diag-info" class="subpanel text-xs text-muted tabular flex-col gap-1"></div>
         <div class="subpanel flex-col gap-2">
-          <div class="text-sm font-bold">Diagnostics &amp; Statistiques</div>
-          <div id="admin-diag-info" class="text-xs text-muted tabular flex-col gap-1"></div>
-        </div>
-        <div class="subpanel flex-col gap-2">
-          <div class="text-sm font-bold">Clé API IA Vision optionnelle (Étage 3)</div>
+          <label class="text-xs font-bold">Clé API Gemini Vision optionnelle :</label>
           <div class="flex gap-2">
             <input id="admin-api-key" type="password" placeholder="AIza..." class="flex-1" />
             <button id="admin-save-key" type="button" class="btn-emerald-solid btn-sm">Enregistrer</button>
           </div>
-          <div class="flex items-center justify-between text-xs mt-1">
-            <label class="flex items-center gap-2"><input id="admin-premium-toggle" type="checkbox" /> Options avancées (Premium local)</label>
-            <button id="admin-audit-btn" type="button" class="btn-xs">Exporter Audit JSON</button>
-          </div>
         </div>
       </div>
-
-      <div class="subpanel flex-col gap-2">
-        <div class="text-sm font-bold">Journaux de vision, rôles &amp; blobs chiffrés (zéro escrow)</div>
-        <pre id="admin-output" class="audit-pre">Aucun log chargé.</pre>
-      </div>
+      <pre id="admin-output" class="audit-pre">Aucun log.</pre>
     </section>
-
   </main>
 
-  <!-- PIED DE PAGE PERMANENT (CONFORMITÉ JURIDIQUE EXHAUSTIVE) -->
+  <!-- Footer Legal Compliance -->
   <footer class="app-footer">
     <div class="container flex flex-wrap items-center justify-between gap-2" style="padding:0;">
-      <span>TableLive Trainer — Outil éducatif hors-ligne, hors argent réel.</span>
+      <span>TableLive Trainer — Outil éducatif hors argent réel.</span>
       <div class="flex flex-wrap items-center gap-1">
         <button data-legal-tab="mentions" type="button" class="footer-link open-legal">Mentions légales</button>
         <button data-legal-tab="cgu" type="button" class="footer-link open-legal">CGU</button>
-        <button data-legal-tab="cgv" type="button" class="footer-link open-legal">CGV</button>
         <button data-legal-tab="rgpd" type="button" class="footer-link open-legal">RGPD</button>
-        <button data-legal-tab="cookies" type="button" class="footer-link open-legal">Cookies</button>
         <button data-legal-tab="aiact" type="button" class="footer-link open-legal">AI Act</button>
-        <button data-legal-tab="dsa" type="button" class="footer-link open-legal">DSA</button>
-        <button data-legal-tab="accessibilite" type="button" class="footer-link open-legal">Accessibilité</button>
-        <button data-legal-tab="ccpa" type="button" class="footer-link open-legal">CCPA/CPRA</button>
         <button data-legal-tab="pi" type="button" class="footer-link open-legal">Propriété intell.</button>
         <button id="btn-reopen-consent" type="button" class="footer-link">Gérer mes cookies</button>
       </div>
     </div>
   </footer>
 
-  <!-- =================================================================
-       MODALE CAMÉRA : VISION HYBRIDE 5 ÉTAGES & CALIBRATION 52 CARTES
-       ================================================================= -->
+  <!-- ================================================================
+       OVERHAULED FULL-CARD RGB CAMERA CALIBRATION & 2-STEP TEST MODAL
+       (NO left-corner cropping, NO B&W pixelation!)
+       ================================================================ -->
   <div id="camera-modal" class="hidden cam-modal">
     <div class="flex flex-wrap items-center justify-between gap-2" style="padding:8px 12px;background:#061a14;border-bottom:1px solid var(--border-soft);">
       <div class="min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
-          <span id="cam-title" class="text-sm font-extrabold">Caméra Hybride 5 Étages</span>
+          <span class="text-sm font-extrabold">Caméra Carte Entière RGB &amp; Calibration</span>
           <span id="cam-facing-badge" class="badge badge-emerald">Caméra ARRIÈRE — Normale (non inversée)</span>
         </div>
-        <div class="text-2xs text-dim">Caméra arrière strictement non inversée • Caméra avant en aperçu miroir selfie</div>
+        <div class="text-2xs text-dim">Capture de la carte complète centrée en couleur RGB réelle (zéro pixelisation N&amp;B).</div>
       </div>
       <div class="flex items-center gap-1.5">
         <button id="cam-switch-facing" type="button" class="btn-xs">↺ Avant/Arr.</button>
@@ -888,43 +766,87 @@
     </div>
 
     <div class="flex flex-wrap items-center justify-between gap-1.5" style="padding:6px 12px;background:#0a241c;border-bottom:1px solid rgba(255,255,255,0.08);">
-      <label class="flex items-center gap-1.5 text-2xs text-muted" style="cursor:pointer;">
-        <input id="cam-blind-toggle" type="checkbox" style="width:15px;height:15px;" />
-        <span>Mode masquage flou (Bouclier)</span>
-      </label>
-      <select id="cam-device-select" aria-label="Sélection objectif" style="max-width:200px;min-height:32px;font-size:11px;padding:3px 6px;"></select>
+      <div class="flex gap-1.5">
+        <button id="cam-tab-suits" type="button" class="cam-subtab btn-xs seg-active">1. Banque Couleurs</button>
+        <button id="cam-tab-ranks" type="button" class="cam-subtab btn-xs">2. Banque Hauteurs</button>
+        <button id="cam-tab-test" type="button" class="cam-subtab btn-xs btn-gold">3. Tester (2 étapes)</button>
+      </div>
+      <select id="cam-device-select" aria-label="Objectif caméra" style="max-width:190px;min-height:32px;font-size:11px;padding:3px 6px;"></select>
     </div>
 
     <div class="cam-viewport">
       <video id="cam-video" autoplay playsinline muted></video>
       <canvas id="cam-work-canvas" class="hidden"></canvas>
-      <div id="cam-blind-overlay" class="hidden blind-overlay"></div>
+      <!-- Centered Full-Card Aiming Frame (2:3) -->
       <div id="aim-box" class="aim-box aim-idle">
-        <div class="text-center"><span id="aim-status-badge" class="badge" style="background:rgba(0,0,0,0.82);font-size:10px;">En attente</span></div>
-        <div class="text-center text-2xs" style="background:rgba(0,0,0,0.68);border-radius:6px;padding:2px;">Coin sup. gauche net</div>
+        <div class="text-center"><span id="aim-status-badge" class="badge" style="background:rgba(0,0,0,0.82);font-size:10px;">Centrez la carte entière</span></div>
+        <div class="text-center text-2xs" style="background:rgba(0,0,0,0.68);border-radius:6px;padding:2px;">RGB couleur réelle • 2:3</div>
       </div>
     </div>
 
-    <div style="background:#0a241c;border-top:1px solid var(--border-soft);padding:8px 12px;max-height:46vh;overflow-y:auto;" class="flex-col gap-2">
-      <div class="subpanel flex items-center gap-2">
-        <canvas id="calib-roi-canvas" width="48" height="72" class="rounded" style="border:1px solid rgba(255,255,255,0.25);background:#000;"></canvas>
-        <canvas id="calib-rank-canvas" width="48" height="48" class="pixelated rounded" style="border:1px solid rgba(52,211,153,0.5);background:#fff;"></canvas>
-        <canvas id="calib-suit-canvas" width="48" height="48" class="pixelated rounded" style="border:1px solid var(--border-gold);background:#fff;"></canvas>
-        <div class="flex-1 min-w-0 text-xs">
-          <div id="calib-match-text" class="font-extrabold">—</div>
-          <div id="calib-reason-text" class="text-dim">Présentez une carte dans le viseur.</div>
+    <!-- Bottom Interactive Panel -->
+    <div style="background:#0a241c;border-top:1px solid var(--border-gold);padding:10px 12px;max-height:46vh;overflow-y:auto;" class="flex-col gap-2">
+
+      <!-- SUBTAB 1: SUITS BANK (Multi-photo RGB) -->
+      <div id="cam-panel-suits" class="flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs"><strong>Banque Couleurs</strong> : ajoutez plusieurs photos de cartes de la même couleur.</div>
+          <div class="flex gap-1.5">
+            <select id="bank-suit-select" style="min-height:36px;padding:4px 8px;font-size:12px;">
+              <option value="s">♠ Pique (Noir)</option>
+              <option value="h">♥ Cœur (Rouge)</option>
+              <option value="d">♦ Carreau (Rouge)</option>
+              <option value="c">♣ Trèfle (Noir)</option>
+            </select>
+            <button id="btn-capture-suit" type="button" class="btn-emerald-solid btn-sm">📸 Capturer photo couleur</button>
+          </div>
+        </div>
+        <div id="bank-suits-grid" class="grid grid-2 sm-grid-4 gap-2"></div>
+      </div>
+
+      <!-- SUBTAB 2: RANKS BANK (Multi-photo RGB) -->
+      <div id="cam-panel-ranks" class="hidden flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs"><strong>Banque Hauteurs</strong> : ajoutez plusieurs photos par hauteur (ex. les 4 couleurs).</div>
+          <div class="flex gap-1.5">
+            <select id="bank-rank-select" style="min-height:36px;padding:4px 8px;font-size:12px;"></select>
+            <button id="btn-capture-rank" type="button" class="btn-emerald-solid btn-sm">📸 Capturer photo hauteur</button>
+          </div>
+        </div>
+        <div id="bank-ranks-grid" class="grid grid-2 sm-grid-4 gap-2"></div>
+      </div>
+
+      <!-- SUBTAB 3: 2-STEP TEST MODE + CROSS-CHECK -->
+      <div id="cam-panel-test" class="hidden flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="btn-test-capture" type="button" class="btn-primary btn-sm">🔍 Capturer &amp; Tester</button>
+            <label class="flex items-center gap-1.5 text-xs" style="cursor:pointer;">
+              <input id="chk-test-live" type="checkbox" style="width:16px;height:16px;" />
+              <span>Scan live continu</span>
+            </label>
+          </div>
+          <div id="test-final-badge" class="badge badge-gold">En attente de capture</div>
+        </div>
+
+        <div class="grid sm-grid-2 gap-2 text-xs">
+          <div class="subpanel flex-col gap-1">
+            <div class="font-bold text-emerald">Chemin A : Couleur → Hauteur</div>
+            <div id="test-path-a" class="text-muted tabular">—</div>
+          </div>
+          <div class="subpanel flex-col gap-1">
+            <div class="font-bold text-gold-soft">Chemin B : Hauteur → Couleur</div>
+            <div id="test-path-b" class="text-muted tabular">—</div>
+          </div>
+        </div>
+        <div id="test-crosscheck" class="subpanel text-xs tabular">
+          RGB réel : placez une carte entière dans le cadre puis cliquez sur <strong>Capturer &amp; Tester</strong>.
         </div>
       </div>
-      <div class="grid grid-3 gap-1.5">
-        <select id="calib-sel-rank" style="min-height:36px;"></select>
-        <select id="calib-sel-suit" style="min-height:36px;"></select>
-        <button id="calib-save-both" type="button" class="btn-emerald-solid btn-xs">Calibrer</button>
-      </div>
-      <div id="calib-grid-52" class="grid gap-1" style="grid-template-columns:repeat(auto-fill,minmax(42px,1fr));"></div>
     </div>
   </div>
 
-  <!-- MODALE SÉLECTEUR DE CARTES 13×4 (PARTAGÉE : TABLE, BOARD, MATCHUPS) -->
+  <!-- Card Picker 13x4 Modal -->
   <div id="card-picker-modal" class="hidden modal-backdrop">
     <div class="modal-card">
       <div class="flex items-center justify-between">
@@ -940,7 +862,7 @@
     </div>
   </div>
 
-  <!-- MODALE RÉGLAGES DE LA TABLE -->
+  <!-- Settings Modal -->
   <div id="settings-modal" class="hidden modal-backdrop">
     <div class="modal-card" style="max-width:520px;">
       <div class="flex items-center justify-between">
@@ -949,7 +871,7 @@
       </div>
       <div class="modal-scroll flex-col gap-3">
         <div class="subpanel flex-col gap-2">
-          <label class="text-xs font-bold text-gold-soft">Nombre de joueurs (2 à 9) :
+          <label class="text-xs font-bold text-gold-soft">Nombre de joueurs :
             <select id="set-num-players" class="w-full mt-1">
               <option value="2">2 joueurs (Heads-Up)</option>
               <option value="4">4 joueurs</option>
@@ -963,7 +885,6 @@
             <label class="text-xs">BB (jetons) <input id="set-bb" type="number" step="1" min="1" value="2" class="w-full mt-1" /></label>
           </div>
         </div>
-        <!-- Option A dupliquée dans la modale Réglages -->
         <label class="subpanel flex items-center justify-between gap-2 text-xs" style="cursor:pointer;">
           <span><strong>Afficher mon tapis uniquement en BB</strong> (masquer jetons)</span>
           <input id="opt-hero-bb-only-modal" type="checkbox" />
@@ -972,6 +893,10 @@
           <span>Cartes 4 couleurs</span>
           <input id="set-four-color" type="checkbox" checked />
         </label>
+        <div class="subpanel flex-col gap-1">
+          <label for="set-api-key" class="text-xs font-bold text-emerald">Clé API Gemini Vision optionnelle (en ligne) :</label>
+          <input id="set-api-key" type="password" placeholder="AIza... (optionnel, cartes difficiles)" />
+        </div>
       </div>
       <div class="flex justify-end gap-2">
         <button id="settings-save" type="button" class="btn-primary btn-sm">Enregistrer</button>
@@ -979,7 +904,7 @@
     </div>
   </div>
 
-  <!-- MODALE COMPTE : COFFRE-FORT LOCAL ZERO-KNOWLEDGE -->
+  <!-- Zero-Knowledge Local Vault Modal -->
   <div id="account-modal" class="hidden modal-backdrop">
     <div class="modal-card" style="max-width:540px;">
       <div class="flex items-center justify-between">
@@ -988,7 +913,7 @@
       </div>
       <div class="modal-scroll flex-col gap-3">
         <div class="text-xs text-dim">
-          Dérivation côté client <code>PBKDF2-HMAC-SHA256</code> (600 000 itérations, sel unique) → clés <strong>Auth</strong> et <strong>MEK</strong> distinctes, <strong>DEK AES-256-GCM</strong> enveloppée, IV 96 bits unique. Zéro escrow admin.
+          <code>PBKDF2-HMAC-SHA256</code> (600 000 itérations) → clé maître AES-256-GCM. Clé de secours affichée une seule fois.
         </div>
         <div class="grid grid-2 gap-2">
           <input id="acc-user" type="text" placeholder="Identifiant local" />
@@ -1000,11 +925,11 @@
           <button id="acc-logout" type="button" class="btn-danger btn-sm">Déconnexion</button>
         </div>
         <div id="acc-recovery-box" class="hidden subpanel" style="background:rgba(120,53,15,0.55);border-color:var(--amber);">
-          <div class="text-xs text-amber"><strong>Clé de secours 256 bits (affichée UNE SEULE FOIS) :</strong></div>
+          <div class="text-xs text-amber"><strong>Clé de secours 256 bits :</strong></div>
           <code id="acc-recovery-key" class="text-gold-soft font-extrabold" style="user-select:all;word-break:break-all;font-size:12px;"></code>
           <label class="flex items-center gap-2 text-xs mt-2" style="cursor:pointer;">
             <input id="acc-recovery-confirm" type="checkbox" />
-            <span>Je confirme avoir sauvegardé cette clé hors-ligne (irrécupérable sans elle).</span>
+            <span>Je confirme avoir sauvegardé cette clé hors-ligne.</span>
           </label>
           <button id="acc-confirm-hide" type="button" class="btn-primary btn-xs mt-2">Valider &amp; masquer</button>
         </div>
@@ -1013,7 +938,7 @@
     </div>
   </div>
 
-  <!-- MODALE JURIDIQUE EXHAUSTIVE -->
+  <!-- Legal Compliance Modal -->
   <div id="legal-modal" class="hidden modal-backdrop">
     <div class="modal-card">
       <div class="flex items-center justify-between">
@@ -1023,31 +948,21 @@
       <div class="flex flex-wrap gap-1">
         <button data-tab="mentions" type="button" class="legal-tab btn-xs">Mentions</button>
         <button data-tab="cgu" type="button" class="legal-tab btn-xs">CGU</button>
-        <button data-tab="cgv" type="button" class="legal-tab btn-xs">CGV</button>
         <button data-tab="rgpd" type="button" class="legal-tab btn-xs">RGPD</button>
-        <button data-tab="cookies" type="button" class="legal-tab btn-xs">Cookies</button>
         <button data-tab="aiact" type="button" class="legal-tab btn-xs">AI Act</button>
-        <button data-tab="dsa" type="button" class="legal-tab btn-xs">DSA</button>
-        <button data-legal-tab="accessibilite" data-tab="accessibilite" type="button" class="legal-tab btn-xs">Accessibilité</button>
-        <button data-tab="ccpa" type="button" class="legal-tab btn-xs">CCPA/CPRA</button>
         <button data-tab="pi" type="button" class="legal-tab btn-xs">Propriété intell.</button>
       </div>
       <div id="legal-body" class="modal-scroll text-xs text-muted" style="line-height:1.55;"></div>
     </div>
   </div>
 
-  <!-- BANDEAU COOKIES CNIL (Refuser tout / Accepter tout de taille identique) -->
+  <!-- CNIL Consent Banner (equal Refuse / Accept) -->
   <div id="consent-banner" class="hidden">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="text-xs text-muted flex-1" style="min-width:220px;">
-        <strong class="text-main">Stockage local (CNIL) :</strong> mémorise vos réglages, vos calibrations et votre préférence d'affichage. Zéro publicité.
-        <div id="consent-custom" class="hidden flex-wrap gap-3 mt-2 text-2xs">
-          <label class="flex items-center gap-1"><input id="c-prefs" type="checkbox" checked /> Préférences table</label>
-          <label class="flex items-center gap-1"><input id="c-calib" type="checkbox" checked /> Gabarits caméra</label>
-        </div>
+        <strong class="text-main">Stockage local (CNIL) :</strong> mémorise vos réglages et vos banques photo de calibration RGB. Zéro publicité.
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <button id="consent-customize" type="button" class="btn-sm">Personnaliser</button>
         <button id="consent-refuse" type="button" class="btn-sm" style="min-width:118px;border-color:rgba(255,255,255,0.45);">Refuser tout</button>
         <button id="consent-accept" type="button" class="btn-primary btn-sm" style="min-width:118px;">Accepter tout</button>
       </div>
@@ -1057,9 +972,6 @@
   <div id="toast" class="hidden"></div>
 
   <script>
-    /* =====================================================================
-       CONSTANTES & ÉTAT GLOBAL
-       ===================================================================== */
     const RANKS = ['A','K','Q','J','T','9','8','7','6','5','4','3','2'];
     const RANK_VAL = { '2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'T':10,'J':11,'Q':12,'K':13,'A':14 };
     const RANK_FR = { '2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9','T':'10','J':'Valet','Q':'Dame','K':'Roi','A':'As' };
@@ -1068,64 +980,41 @@
     const SUIT_FR = { s:'Pique', h:'Cœur', d:'Carreau', c:'Trèfle' };
     const HAND_CAT_FR = ['Carte haute','Paire','Double Paire','Brelan','Suite','Couleur','Full','Carré','Quinte Flush'];
     const POS_BY_N = {
-      2: ['BTN','BB'],
-      4: ['BTN','SB','BB','CO'],
-      6: ['BTN','SB','BB','UTG','HJ','CO'],
-      8: ['BTN','SB','BB','UTG','UTG+1','LJ','HJ','CO'],
-      9: ['BTN','SB','BB','UTG','UTG+1','UTG+2','LJ','HJ','CO']
+      2:['BTN','BB'], 4:['BTN','SB','BB','CO'], 6:['BTN','SB','BB','UTG','HJ','CO'],
+      8:['BTN','SB','BB','UTG','UTG+1','LJ','HJ','CO'], 9:['BTN','SB','BB','UTG','UTG+1','UTG+2','LJ','HJ','CO']
     };
     const HAND_COLORS = ['#34d399','#fbbf24','#60a5fa','#f87171','#c084fc'];
-    const LS_CFG_KEY = 'tablelive_v3_cfg';
-    const LS_VAULT_KEY = 'tablelive_v3_vault';
-    const LS_TPL_KEY = 'tablelive_v3_templates';
+    const LS_CFG_KEY = 'tablelive_v4_cfg';
+    const LS_VAULT_KEY = 'tablelive_v4_vault';
+    const LS_BANKS_KEY = 'tablelive_v4_rgb_banks';
 
     const state = {
-      activeTab: 'table',
-      numPlayers: 8,
-      sbChips: 1,
-      bbChips: 2,
-      startStackBB: 100,
-      heroStackBBOnly: false,
-      fourColorDeck: true,
-      handNumber: 1,
-      btnSeat: 0,
-      street: 'preflop', // 'preflop' | 'flop' | 'turn' | 'river'
-      board: [null, null, null, null, null],
-      seats: [],
-      potBB: 0,
-      currentBetBB: 1,
-      lastFullRaiseBB: 1,
-      actingSeat: 0,
-      actionLog: [],
-      historyStack: [],
-      userApiKey: '',
-      premiumEnabled: false,
-      consent: null,
-      visionLogs: []
+      activeTab: 'table', numPlayers: 8, sbChips: 1, bbChips: 2,
+      startStackBB: 100, heroStackBBOnly: false, fourColorDeck: true,
+      handNumber: 1, btnSeat: 0, street: 'preflop',
+      board: [null,null,null,null,null], seats: [],
+      potBB: 0, currentBetBB: 1, lastFullRaiseBB: 1, actingSeat: 0,
+      actionLog: [], historyStack: [], userApiKey: '', consent: null, visionLogs: []
     };
 
-    let templatesStore = { ranks: {}, suits: {}, cards52: {} };
+    // Multi-photo RGB Banks: independent Suits and Ranks
+    let rgbBanks = { suits: { s:[], h:[], d:[], c:[] }, ranks: {} };
+    RANKS.forEach(r => rgbBanks.ranks[r] = []);
 
     function rHalf(x) { return Math.round(x * 2) / 2; }
     function fmtNum(x) { const r = rHalf(x); return Number.isInteger(r) ? `${r}` : String(r).replace('.', ','); }
     function fmtBB(x) { return `${fmtNum(x)} BB`; }
     function chipsToBB(ch) { return state.bbChips > 0 ? ch / state.bbChips : ch; }
     function bbToChips(bb) { return Math.round(bb * state.bbChips * 2) / 2; }
-    function suitCls(s) {
-      if (state.fourColorDeck) return `suit-${s}`;
-      return (s === 'h' || s === 'd') ? 'suit-2c-red' : 'suit-2c-black';
-    }
+    function suitCls(s) { return state.fourColorDeck ? `suit-${s}` : (s==='h'||s==='d' ? 'suit-2c-red' : 'suit-2c-black'); }
     function cardHTML(code, size = 'md') {
       if (!code) return `<div class="card-${size} card-empty">+</div>`;
       return `<div class="playing-card card-${size} ${suitCls(code[1])}"><span>${code[0]==='T'?'10':code[0]}</span><span style="margin-top:1px;">${SUIT_SYMBOL[code[1]]}</span></div>`;
     }
     function malletteBreakdown(bb) {
       const defs = [
-        { label:'Noir', val:50, cls:'chip-black' },
-        { label:'Vert', val:25, cls:'chip-green' },
-        { label:'Bleu', val:5, cls:'chip-blue' },
-        { label:'Rouge', val:2.5, cls:'chip-red' },
-        { label:'Blanc', val:0.5, cls:'chip-white' }
+        { label:'Noir', val:50, cls:'chip-black' }, { label:'Vert', val:25, cls:'chip-green' },
+        { label:'Bleu', val:5, cls:'chip-blue' }, { label:'Rouge', val:2.5, cls:'chip-red' }, { label:'Blanc', val:0.5, cls:'chip-white' }
       ];
       let rem = Math.round(rHalf(bb) * 2); const out = [];
       for (const d of defs) {
@@ -1134,38 +1023,42 @@
       }
       return out.join('');
     }
-    function toast(msg, ms = 2500) {
+    function toast(msg, ms = 2400) {
       const el = document.getElementById('toast');
       el.textContent = msg; el.classList.remove('hidden');
       clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.add('hidden'), ms);
     }
-
     function saveConfig() {
       if (state.consent === 'refused') return;
       try {
         localStorage.setItem(LS_CFG_KEY, JSON.stringify({
           numPlayers: state.numPlayers, sbChips: state.sbChips, bbChips: state.bbChips,
           startStackBB: state.startStackBB, heroStackBBOnly: state.heroStackBBOnly,
-          fourColorDeck: state.fourColorDeck, consent: state.consent,
-          userApiKey: state.userApiKey, premiumEnabled: state.premiumEnabled
+          fourColorDeck: state.fourColorDeck, consent: state.consent, userApiKey: state.userApiKey
         }));
       } catch (e) {}
     }
-    function loadConfig() {
+    function saveBanks() {
+      if (state.consent === 'refused') return;
+      try { localStorage.setItem(LS_BANKS_KEY, JSON.stringify(rgbBanks)); } catch (e) {}
+    }
+    function loadAll() {
       try {
         const raw = localStorage.getItem(LS_CFG_KEY);
         if (raw) Object.assign(state, JSON.parse(raw));
         else document.getElementById('consent-banner').classList.remove('hidden');
-        const tRaw = localStorage.getItem(LS_TPL_KEY);
-        if (tRaw) templatesStore = JSON.parse(tRaw);
+        const bRaw = localStorage.getItem(LS_BANKS_KEY);
+        if (bRaw) {
+          const parsed = JSON.parse(bRaw);
+          if (parsed.suits) rgbBanks.suits = parsed.suits;
+          if (parsed.ranks) rgbBanks.ranks = { ...rgbBanks.ranks, ...parsed.ranks };
+        }
       } catch (e) {}
     }
 
-    /* =====================================================================
-       ÉVALUATEUR 7 CARTES EXACT (100% JS PUR)
-       ===================================================================== */
+    /* EXACT 7-CARD EVALUATOR */
     function evaluate7(cards) {
-      if (!cards || cards.length < 5) return { cat: 0, score: 0, label: 'Incomplet' };
+      if (!cards || cards.length < 5) return { cat:0, score:0, label:'Incomplet' };
       const vals = cards.map(c => RANK_VAL[c[0]]).sort((a,b) => b - a);
       const sm = { s:[], h:[], d:[], c:[] }, cm = {};
       for (const c of cards) { const v = RANK_VAL[c[0]]; sm[c[1]].push(v); cm[v] = (cm[v] || 0) + 1; }
@@ -1178,49 +1071,42 @@
         return 0;
       };
       const pack = (cat, a=0, b=0, c=0, d=0, e=0) => cat*1048576 + a*65536 + b*4096 + c*256 + d*16 + e;
-      if (fs) { const sf = stHigh(sm[fs]); if (sf > 0) return { cat: 8, score: pack(8, sf), label: 'Quinte Flush' }; }
-      const g = Object.entries(cm).map(([v, cnt]) => ({ v: Number(v), cnt })).sort((a,b) => b.cnt - a.cnt || b.v - a.v);
-      if (g[0].cnt === 4) { const k = vals.find(v => v !== g[0].v) || 0; return { cat: 7, score: pack(7, g[0].v, k), label: 'Carré' }; }
-      if (g[0].cnt === 3 && g[1]?.cnt >= 2) return { cat: 6, score: pack(6, g[0].v, g[1].v), label: 'Full' };
-      if (fs) { const t = sm[fs]; return { cat: 5, score: pack(5, t[0], t[1], t[2], t[3], t[4]), label: 'Couleur' }; }
-      const sh = stHigh(vals); if (sh > 0) return { cat: 4, score: pack(4, sh), label: 'Suite' };
-      if (g[0].cnt === 3) { const ks = vals.filter(v => v !== g[0].v); return { cat: 3, score: pack(3, g[0].v, ks[0]||0, ks[1]||0), label: 'Brelan' }; }
-      if (g[0].cnt === 2 && g[1]?.cnt === 2) { const k = vals.find(v => v !== g[0].v && v !== g[1].v) || 0; return { cat: 2, score: pack(2, g[0].v, g[1].v, k), label: 'Double Paire' }; }
-      if (g[0].cnt === 2) { const ks = vals.filter(v => v !== g[0].v); return { cat: 1, score: pack(1, g[0].v, ks[0]||0, ks[1]||0, ks[2]||0), label: 'Paire' }; }
-      return { cat: 0, score: pack(0, vals[0]||0, vals[1]||0, vals[2]||0, vals[3]||0, vals[4]||0), label: 'Carte haute' };
+      if (fs) { const sf = stHigh(sm[fs]); if (sf > 0) return { cat:8, score:pack(8,sf), label:'Quinte Flush' }; }
+      const g = Object.entries(cm).map(([v,cnt]) => ({ v:Number(v), cnt })).sort((a,b) => b.cnt - a.cnt || b.v - a.v);
+      if (g[0].cnt === 4) return { cat:7, score:pack(7, g[0].v, vals.find(v=>v!==g[0].v)||0), label:'Carré' };
+      if (g[0].cnt === 3 && g[1]?.cnt >= 2) return { cat:6, score:pack(6, g[0].v, g[1].v), label:'Full' };
+      if (fs) { const t = sm[fs]; return { cat:5, score:pack(5, t[0], t[1], t[2], t[3], t[4]), label:'Couleur' }; }
+      const sh = stHigh(vals); if (sh > 0) return { cat:4, score:pack(4, sh), label:'Suite' };
+      if (g[0].cnt === 3) { const ks = vals.filter(v=>v!==g[0].v); return { cat:3, score:pack(3, g[0].v, ks[0]||0, ks[1]||0), label:'Brelan' }; }
+      if (g[0].cnt === 2 && g[1]?.cnt === 2) return { cat:2, score:pack(2, g[0].v, g[1].v, vals.find(v=>v!==g[0].v&&v!==g[1].v)||0), label:'Double Paire' };
+      if (g[0].cnt === 2) { const ks = vals.filter(v=>v!==g[0].v); return { cat:1, score:pack(1, g[0].v, ks[0]||0, ks[1]||0, ks[2]||0), label:'Paire' }; }
+      return { cat:0, score:pack(0, vals[0]||0, vals[1]||0, vals[2]||0, vals[3]||0, vals[4]||0), label:'Carte haute' };
     }
 
-    /* =====================================================================
-       MODULE TABLE LIVE
-       ===================================================================== */
+    /* TABLE LIVE CORE */
     function initSeats(n, stackBB) {
       return Array.from({ length: n }, (_, i) => ({
-        id: i, seatNumber: i + 1, name: i === 0 ? 'Vous (Hero)' : `Joueur ${i + 1}`,
-        isHero: i === 0, role: '', stackBB: rHalf(stackBB), betStreetBB: 0,
+        id: i, seatNumber: i+1, name: i===0 ? 'Vous (Hero)' : `Joueur ${i+1}`,
+        isHero: i===0, role: '', stackBB: rHalf(stackBB), betStreetBB: 0,
         folded: false, allIn: false, cards: [], lastAction: ''
       }));
     }
     function assignRoles() {
       const roles = POS_BY_N[state.numPlayers] || POS_BY_N[8];
-      for (let i = 0; i < state.numPlayers; i++) {
-        state.seats[(state.btnSeat + i) % state.numPlayers].role = roles[i];
-      }
+      for (let i = 0; i < state.numPlayers; i++) state.seats[(state.btnSeat + i) % state.numPlayers].role = roles[i];
     }
     function startNewHand(advanceBtn = false) {
       if (advanceBtn) { state.handNumber++; state.btnSeat = (state.btnSeat + 1) % state.numPlayers; }
       state.street = 'preflop'; state.board = [null,null,null,null,null];
       state.potBB = 0; state.currentBetBB = 1; state.lastFullRaiseBB = 1;
-      state.actionLog = []; state.historyStack = [];
-      assignRoles();
+      state.actionLog = []; state.historyStack = []; assignRoles();
       for (const s of state.seats) {
         if (s.stackBB <= 0) s.stackBB = state.startStackBB;
         s.betStreetBB = 0; s.folded = false; s.allIn = false; s.lastAction = '';
         if (!s.isHero) s.cards = [];
       }
-      const sbIdx = (state.btnSeat + 1) % state.numPlayers;
-      const bbIdx = (state.btnSeat + 2) % state.numPlayers;
-      postBlind(sbIdx, 0.5, 'SB');
-      postBlind(bbIdx, 1, 'BB');
+      const sbIdx = (state.btnSeat + 1) % state.numPlayers, bbIdx = (state.btnSeat + 2) % state.numPlayers;
+      postBlind(sbIdx, 0.5, 'SB'); postBlind(bbIdx, 1, 'BB');
       state.actingSeat = (bbIdx + 1) % state.numPlayers;
       document.getElementById('dealer-text').textContent = `Main #${state.handNumber} — SB (0,5 BB) et BB (1 BB) posées.`;
       renderTable();
@@ -1228,734 +1114,417 @@
     function postBlind(idx, amt, lbl) {
       const s = state.seats[idx], pay = Math.min(s.stackBB, amt);
       s.stackBB = rHalf(s.stackBB - pay); s.betStreetBB = pay; state.potBB = rHalf(state.potBB + pay);
-      if (s.stackBB === 0) s.allIn = true;
-      s.lastAction = `${lbl} ${fmtNum(pay)}`;
+      if (s.stackBB === 0) s.allIn = true; s.lastAction = `${lbl} ${fmtNum(pay)}`;
     }
     function applyAllStartStack(bbVal) {
-      const v = Math.max(1, rHalf(bbVal));
-      state.startStackBB = v;
+      const v = Math.max(1, rHalf(bbVal)); state.startStackBB = v;
       for (const s of state.seats) { s.stackBB = v; s.betStreetBB = 0; s.folded = false; s.allIn = false; s.lastAction = ''; }
-      startNewHand(false);
-      saveConfig();
-      toast(`Tapis de départ appliqué à tous les joueurs : ${fmtBB(v)} (${bbToChips(v)} jetons).`);
+      startNewHand(false); saveConfig();
+      toast(`Tapis de départ appliqué à tous : ${fmtBB(v)} (${bbToChips(v)} jetons).`);
     }
     function logAction(seatIdx, type, amountBB = 0) {
       const s = state.seats[seatIdx];
-      state.historyStack.push(JSON.stringify({
-        street: state.street, potBB: state.potBB, currentBetBB: state.currentBetBB,
-        lastFullRaiseBB: state.lastFullRaiseBB, actingSeat: state.actingSeat,
-        seats: state.seats, actionLog: state.actionLog
-      }));
+      state.historyStack.push(JSON.stringify({ street:state.street, potBB:state.potBB, currentBetBB:state.currentBetBB, lastFullRaiseBB:state.lastFullRaiseBB, actingSeat:state.actingSeat, seats:state.seats, actionLog:state.actionLog }));
       document.getElementById('btn-undo').disabled = false;
-
       const toCall = rHalf(Math.max(0, state.currentBetBB - s.betStreetBB));
-      if (type === 'fold') {
-        s.folded = true; s.lastAction = 'Fold';
-        state.actionLog.push({ street: state.street, seatId: s.id, role: s.role, name: s.name, action: 'fold', amountBB: 0, potBefore: state.potBB });
-      } else if (type === 'check') {
-        s.lastAction = 'Check';
-        state.actionLog.push({ street: state.street, seatId: s.id, role: s.role, name: s.name, action: 'check', amountBB: 0, potBefore: state.potBB });
-      } else if (type === 'call') {
-        const pay = Math.min(s.stackBB, toCall);
-        s.stackBB = rHalf(s.stackBB - pay); s.betStreetBB = rHalf(s.betStreetBB + pay); state.potBB = rHalf(state.potBB + pay);
-        if (s.stackBB === 0) s.allIn = true;
-        s.lastAction = `Call ${fmtNum(pay)}`;
-        state.actionLog.push({ street: state.street, seatId: s.id, role: s.role, name: s.name, action: 'call', amountBB: pay, potBefore: state.potBB });
+      if (type === 'fold') { s.folded = true; s.lastAction = 'Fold'; state.actionLog.push({ street:state.street, seatId:s.id, role:s.role, name:s.name, action:'fold', amountBB:0 }); }
+      else if (type === 'check') { s.lastAction = 'Check'; state.actionLog.push({ street:state.street, seatId:s.id, role:s.role, name:s.name, action:'check', amountBB:0 }); }
+      else if (type === 'call') {
+        const pay = Math.min(s.stackBB, toCall); s.stackBB = rHalf(s.stackBB - pay); s.betStreetBB = rHalf(s.betStreetBB + pay); state.potBB = rHalf(state.potBB + pay);
+        if (s.stackBB === 0) s.allIn = true; s.lastAction = `Call ${fmtNum(pay)}`;
+        state.actionLog.push({ street:state.street, seatId:s.id, role:s.role, name:s.name, action:'call', amountBB:pay });
       } else {
-        const target = rHalf(Math.min(s.betStreetBB + s.stackBB, amountBB));
-        const pay = rHalf(target - s.betStreetBB);
-        const jump = rHalf(target - state.currentBetBB);
+        const target = rHalf(Math.min(s.betStreetBB + s.stackBB, amountBB)), pay = rHalf(target - s.betStreetBB), jump = rHalf(target - state.currentBetBB);
         s.stackBB = rHalf(s.stackBB - pay); s.betStreetBB = target; state.potBB = rHalf(state.potBB + pay);
         if (s.stackBB === 0) s.allIn = true;
-        if (jump >= Math.max(1, state.lastFullRaiseBB)) state.lastFullRaiseBB = state.currentBetBB === 0 ? target : jump;
+        if (jump >= Math.max(1, state.lastFullRaiseBB)) state.lastFullRaiseBB = state.currentBetBB===0 ? target : jump;
         state.currentBetBB = Math.max(state.currentBetBB, target);
-        const isAllIn = s.allIn;
-        const verb = isAllIn ? 'allin' : (state.street === 'preflop' ? 'raise' : (toCall === 0 ? 'bet' : 'raise'));
-        s.lastAction = `${isAllIn ? 'All-in' : verb === 'bet' ? 'Bet' : 'Raise'} ${fmtNum(target)}`;
-        state.actionLog.push({ street: state.street, seatId: s.id, role: s.role, name: s.name, action: verb, amountBB: target, potBefore: Math.max(0.5, state.potBB - pay) });
+        const verb = s.allIn ? 'allin' : (state.street==='preflop' ? 'raise' : (toCall===0 ? 'bet' : 'raise'));
+        s.lastAction = `${s.allIn?'All-in':verb==='bet'?'Bet':'Raise'} ${fmtNum(target)}`;
+        state.actionLog.push({ street:state.street, seatId:s.id, role:s.role, name:s.name, action:verb, amountBB:target });
       }
-
-      // Passer au joueur actif suivant
       for (let i = 1; i <= state.numPlayers; i++) {
         const nxt = (state.actingSeat + i) % state.numPlayers;
         if (!state.seats[nxt].folded && !state.seats[nxt].allIn) { state.actingSeat = nxt; break; }
       }
-      renderTable();
-      if (state.activeTab === 'calc') renderRangeCalc();
+      renderTable(); if (state.activeTab === 'calc') renderRangeCalc();
     }
-
     function renderTable() {
-      const bbOnly = state.heroStackBBOnly;
-      const hero = state.seats[0];
+      const bbOnly = state.heroStackBBOnly, hero = state.seats[0];
       document.getElementById('hdr-hand').textContent = `Main #${state.handNumber}`;
       document.getElementById('hdr-players').textContent = `${state.numPlayers} joueurs`;
       document.getElementById('hdr-blinds').textContent = `SB ${fmtNum(state.sbChips)} / BB ${fmtNum(state.bbChips)}`;
       document.getElementById('hdr-btn').textContent = `BTN : S${state.seats[state.btnSeat].seatNumber} (${state.seats[state.btnSeat].role})`;
-
       document.getElementById('opt-hero-bb-only-bar').checked = bbOnly;
       document.getElementById('opt-hero-bb-only-modal').checked = bbOnly;
-
-      // Barre d'état Hero (Option A : masquer jetons quand activée)
-      document.getElementById('hero-status-stack').textContent = bbOnly
-        ? fmtBB(hero.stackBB)
-        : `${fmtBB(hero.stackBB)} (${bbToChips(hero.stackBB)} jetons)`;
+      document.getElementById('btn-hdr-bb-toggle').classList.toggle('seg-active', bbOnly);
+      document.getElementById('hero-status-stack').textContent = bbOnly ? fmtBB(hero.stackBB) : `${fmtBB(hero.stackBB)} (${bbToChips(hero.stackBB)} j)`;
       document.getElementById('hero-status-chips').innerHTML = bbOnly ? '' : malletteBreakdown(hero.stackBB);
-
       document.getElementById('pot-amount').textContent = fmtBB(state.potBB);
       document.getElementById('pot-chips').innerHTML = malletteBreakdown(state.potBB);
       document.getElementById('street-badge').textContent = state.street.charAt(0).toUpperCase() + state.street.slice(1);
-
-      const visBoard = state.board.filter(Boolean);
-      const hs = document.getElementById('hero-strength-badge');
-      if (hero.cards.length === 2 && visBoard.length >= 3) {
-        hs.classList.remove('hidden'); hs.textContent = evaluate7([...hero.cards, ...visBoard]).label;
-      } else hs.classList.add('hidden');
-
-      document.getElementById('board-cards').innerHTML = ['F1','F2','F3','T','R'].map((lbl, i) => `
-        <button type="button" onclick="openCardPicker('board')" style="background:none;border:none;padding:2px;flex-direction:column;gap:2px;">
-          ${cardHTML(state.board[i], 'md')}
-          <span class="text-2xs text-dim">${lbl}</span>
-        </button>`).join('');
-
-      const coords = state.numPlayers === 2 ? [[50,92],[50,8]]
-        : state.numPlayers === 4 ? [[50,92],[8,50],[50,8],[92,50]]
-        : state.numPlayers === 6 ? [[50,92],[12,72],[12,26],[50,8],[88,26],[88,72]]
-        : state.numPlayers === 9 ? [[50,92],[20,86],[6,58],[10,24],[34,8],[66,8],[90,24],[94,58],[80,86]]
-        : [[50,92],[16,82],[6,50],[16,18],[50,8],[84,18],[94,50],[84,82]];
-
-      document.getElementById('seats-layer').innerHTML = state.seats.map((s, i) => {
-        const [x, y] = coords[i] || [50, 50];
-        const stackTxt = (s.isHero && bbOnly) ? fmtBB(s.stackBB) : `${fmtBB(s.stackBB)}${s.isHero ? ` (${bbToChips(s.stackBB)} j)` : ''}`;
-        return `<div onclick="selectActorForAction(${s.id})" style="left:${x}%;top:${y}%;" class="seat-box ${state.actingSeat===i?'acting':''} ${s.isHero?'hero':''} ${s.folded?'folded':''}">
-          <div class="flex items-center justify-center gap-1 text-2xs font-bold">
-            <span class="text-gold-soft">${s.role}</span><span class="truncate">${s.isHero?'Vous':'J'+s.seatNumber}</span>
-          </div>
-          <div class="text-xs font-extrabold tabular">${stackTxt}</div>
-          ${s.betStreetBB>0?`<div class="text-2xs text-amber tabular">Mise ${fmtNum(s.betStreetBB)}</div>`:''}
-          ${s.lastAction?`<div class="text-2xs text-dim truncate">${s.lastAction}</div>`:''}
-        </div>`;
+      const visBoard = state.board.filter(Boolean), hs = document.getElementById('hero-strength-badge');
+      if (hero.cards.length === 2 && visBoard.length >= 3) { hs.classList.remove('hidden'); hs.textContent = evaluate7([...hero.cards,...visBoard]).label; } else hs.classList.add('hidden');
+      document.getElementById('board-cards').innerHTML = ['F1','F2','F3','T','R'].map((lbl,i) => `<button type="button" onclick="openCardPicker('board')" style="background:none;border:none;padding:2px;flex-direction:column;gap:2px;">${cardHTML(state.board[i],'md')}<span class="text-2xs text-dim">${lbl}</span></button>`).join('');
+      const coords = state.numPlayers===2 ? [[50,92],[50,8]] : state.numPlayers===4 ? [[50,92],[8,50],[50,8],[92,50]] : state.numPlayers===6 ? [[50,92],[12,72],[12,26],[50,8],[88,26],[88,72]] : state.numPlayers===9 ? [[50,92],[20,86],[6,58],[10,24],[34,8],[66,8],[90,24],[94,58],[80,86]] : [[50,92],[16,82],[6,50],[16,18],[50,8],[84,18],[94,50],[84,82]];
+      document.getElementById('seats-layer').innerHTML = state.seats.map((s,i) => {
+        const [x,y] = coords[i]||[50,50];
+        const stackTxt = (s.isHero && bbOnly) ? fmtBB(s.stackBB) : `${fmtBB(s.stackBB)}${s.isHero?` (${bbToChips(s.stackBB)} j)`:''}`;
+        return `<div onclick="state.actingSeat=${s.id};renderTable();" style="left:${x}%;top:${y}%;" class="seat-box ${state.actingSeat===i?'acting':''} ${s.isHero?'hero':''} ${s.folded?'folded':''}"><div class="flex items-center justify-center gap-1 text-2xs font-bold"><span class="text-gold-soft">${s.role}</span><span class="truncate">${s.isHero?'Vous':'J'+s.seatNumber}</span></div><div class="text-xs font-extrabold tabular">${stackTxt}</div>${s.betStreetBB>0?`<div class="text-2xs text-amber tabular">Mise ${fmtNum(s.betStreetBB)}</div>`:''}${s.lastAction?`<div class="text-2xs text-dim truncate">${s.lastAction}</div>`:''}</div>`;
       }).join('');
-
-      const act = state.seats[state.actingSeat];
-      const toCall = rHalf(Math.max(0, state.currentBetBB - act.betStreetBB));
-      const minR = state.currentBetBB === 0 ? 1 : rHalf(state.currentBetBB + Math.max(1, state.lastFullRaiseBB));
+      const act = state.seats[state.actingSeat], toCall = rHalf(Math.max(0, state.currentBetBB - act.betStreetBB));
+      const minR = state.currentBetBB===0 ? 1 : rHalf(state.currentBetBB + Math.max(1, state.lastFullRaiseBB));
       document.getElementById('turn-title').textContent = `Tour : ${act.name} (${act.role})`;
-      document.getElementById('turn-subtitle').textContent = `À suivre : ${fmtBB(toCall)} • Relance min : ${fmtBB(minR)} • Tapis : ${(act.isHero && bbOnly) ? fmtBB(act.stackBB) : fmtBB(act.stackBB)+' ('+bbToChips(act.stackBB)+' j)'}`;
-      document.getElementById('turn-chips-preview').innerHTML = (act.isHero && bbOnly) ? '' : (toCall > 0 ? malletteBreakdown(toCall) : '');
-
+      document.getElementById('turn-subtitle').textContent = `À suivre : ${fmtBB(toCall)} • Relance min : ${fmtBB(minR)} • Tapis : ${(act.isHero&&bbOnly)?fmtBB(act.stackBB):fmtBB(act.stackBB)+' ('+bbToChips(act.stackBB)+' j)'}`;
+      document.getElementById('turn-chips-preview').innerHTML = (act.isHero&&bbOnly) ? '' : (toCall>0 ? malletteBreakdown(toCall) : '');
       document.getElementById('act-check').disabled = toCall > 0;
       document.getElementById('act-call').disabled = toCall === 0;
-      document.getElementById('act-call').textContent = toCall > 0 ? `Call ${fmtBB(Math.min(act.stackBB, toCall))}` : 'Call';
-      const sl = document.getElementById('raise-slider');
-      const maxT = rHalf(act.betStreetBB + act.stackBB);
-      sl.min = Math.min(maxT, minR); sl.max = maxT; sl.value = Math.min(maxT, Math.max(minR, state.currentBetBB === 0 ? 2.5 : minR));
+      document.getElementById('act-call').textContent = toCall>0 ? `Call ${fmtBB(Math.min(act.stackBB,toCall))}` : 'Call';
+      const sl = document.getElementById('raise-slider'), maxT = rHalf(act.betStreetBB + act.stackBB);
+      sl.min = Math.min(maxT, minR); sl.max = maxT; sl.value = Math.min(maxT, Math.max(minR, state.currentBetBB===0 ? 2.5 : minR));
       updateRaiseLabel();
-
-      document.getElementById('action-log').innerHTML = state.actionLog.length
-        ? state.actionLog.map(a => `<div style="padding:2px 0;border-bottom:1px solid rgba(255,255,255,0.05);">[${a.street.toUpperCase()}] <strong>${a.role}</strong> (${a.name}) : ${a.action} ${a.amountBB>0?fmtBB(a.amountBB):''}</div>`).join('')
-        : '<div class="text-dim">Aucune action enregistrée pour cette main.</div>';
+      document.getElementById('action-log').innerHTML = state.actionLog.length ? state.actionLog.map(a => `<div style="padding:2px 0;border-bottom:1px solid rgba(255,255,255,0.05);">[${a.street.toUpperCase()}] <strong>${a.role}</strong> (${a.name}) : ${a.action} ${a.amountBB>0?fmtBB(a.amountBB):''}</div>`).join('') : '<div class="text-dim">Aucune action enregistrée.</div>';
     }
-    function selectActorForAction(id) { state.actingSeat = id; renderTable(); }
     function updateRaiseLabel() {
       const v = parseFloat(document.getElementById('raise-slider').value) || 0;
-      const act = state.seats[state.actingSeat];
-      const hideChips = act?.isHero && state.heroStackBBOnly;
+      const hideChips = state.seats[state.actingSeat]?.isHero && state.heroStackBBOnly;
       document.getElementById('raise-value-label').textContent = hideChips ? fmtBB(v) : `${fmtBB(v)} (${bbToChips(v)} j)`;
       document.getElementById('raise-chips-badges').innerHTML = hideChips ? '' : malletteBreakdown(v);
       document.getElementById('act-raise-confirm').textContent = `${state.currentBetBB===0?'Bet':'Raise à'} ${fmtBB(v)}`;
     }
 
-    /* =====================================================================
-       MOTEUR DE RANGES DYNAMIQUES GTO (PRÉFLOP + POST-FLOP + BLOCKERS)
-       Couleurs standard GTO : #7f1d1d (All-in/4B+), #dc2626 (Raise/3B),
-                               #16a34a (Call/Check), #1d4ed8 (Fold)
-       ===================================================================== */
-    function handLabelAt(r, c) {
-      if (r === c) return RANKS[r] + RANKS[c];
-      if (r < c) return RANKS[r] + RANKS[c] + 's';
-      return RANKS[c] + RANKS[r] + 'o';
-    }
+    /* EV / RANGES (STANDARD GTO COLORS) */
+    function handLabelAt(r, c) { return r===c ? RANKS[r]+RANKS[c] : r<c ? RANKS[r]+RANKS[c]+'s' : RANKS[c]+RANKS[r]+'o'; }
     function expandCombos(label) {
-      const r1 = label[0], r2 = label[1], out = [];
-      if (r1 === r2) {
-        for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) out.push([r1 + SUITS[i], r2 + SUITS[j]]);
-      } else if (label.endsWith('s')) {
-        for (const s of SUITS) out.push([r1 + s, r2 + s]);
-      } else {
-        for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (i !== j) out.push([r1 + SUITS[i], r2 + SUITS[j]]);
-      }
+      const r1=label[0], r2=label[1], out=[];
+      if (r1===r2) { for(let i=0;i<4;i++) for(let j=i+1;j<4;j++) out.push([r1+SUITS[i], r2+SUITS[j]]); }
+      else if (label.endsWith('s')) { for(const s of SUITS) out.push([r1+s, r2+s]); }
+      else { for(let i=0;i<4;i++) for(let j=0;j<4;j++) if(i!==j) out.push([r1+SUITS[i], r2+SUITS[j]]); }
       return out;
     }
-    function handStrengthPreflop(label) {
-      const v1 = RANK_VAL[label[0]], v2 = RANK_VAL[label[1]], hi = Math.max(v1,v2), lo = Math.min(v1,v2);
-      const suited = label.endsWith('s'), pair = v1 === v2;
-      let sc = pair ? (hi * 2 + 12) : (hi * 1.15 + lo * 0.72 + (suited ? 3.2 : 0) - Math.max(0, hi - lo - 1) * 0.9);
-      if (hi === 14 && lo >= 10) sc += 3.5;
-      if (hi === 13 && lo >= 10) sc += 2;
-      return sc;
+    function handStrengthPreflop(lbl) {
+      const v1=RANK_VAL[lbl[0]], v2=RANK_VAL[lbl[1]], hi=Math.max(v1,v2), lo=Math.min(v1,v2);
+      let sc = v1===v2 ? (hi*2+12) : (hi*1.15 + lo*0.72 + (lbl.endsWith('s')?3.2:0) - Math.max(0,hi-lo-1)*0.9);
+      if (hi===14&&lo>=10) sc+=3.5; if (hi===13&&lo>=10) sc+=2; return sc;
     }
-    // Retourne { allin, raise, call, fold } normalisé à 100
-    function getPreflopGTOFreq(label, pos, spot, villainPos, effBB) {
-      const sc = handStrengthPreflop(label);
-      const posLoose = { UTG:0, 'UTG+1':1.2, 'UTG+2':2.0, LJ:2.8, HJ:4.2, CO:6.2, BTN:9.0, SB:7.0, BB:5.5 }[pos] || 3;
-      const vTight = { UTG:3.2, 'UTG+1':2.5, 'UTG+2':2.0, LJ:1.4, HJ:0.8, CO:0, BTN:-1.4, SB:-0.6, BB:0 }[villainPos] || 0;
-      const depthAdj = effBB < 25 ? 2.5 : effBB < 60 ? 0.8 : 0;
-
-      let ai = 0, ra = 0, ca = 0, fo = 0;
-      if (spot === 'rfi') {
-        const openCut = 20.5 - posLoose + depthAdj * 0.4;
-        if (effBB < 22 && sc >= openCut + 2.5) { ai = sc >= openCut + 6 ? 90 : 55; ra = 100 - ai; }
-        else if (sc >= openCut + 1.5) ra = 100;
-        else if (sc >= openCut - 1.5) { ra = Math.round(((sc - (openCut - 1.5)) / 3) * 100); ca = (pos === 'SB' ? 100 - ra : 0); fo = 100 - ra - ca; }
-        else fo = 100;
-      } else if (spot === 'vs-limp') {
-        const isoCut = 21.5 - posLoose * 0.6;
-        if (sc >= isoCut + 2) ra = 100;
-        else if (sc >= isoCut - 2) { ra = 40; ca = 50; fo = 10; }
-        else if (sc >= isoCut - 5) { ca = 65; fo = 35; }
-        else fo = 100;
-      } else if (spot === 'vs-open') {
-        const cut = 22.5 + vTight - (pos === 'BB' ? 3.5 : pos === 'BTN' ? 1.5 : 0);
-        if (sc >= cut + 6.5) { ai = effBB <= 30 ? 70 : 15; ra = 100 - ai; }
-        else if (sc >= cut + 3.2) { ra = 65; ca = 35; }
-        else if (sc >= cut - 0.5) { ca = 75; ra = 15; fo = 10; }
-        else if (sc >= cut - 2.5) { ca = 35; fo = 65; }
-        else fo = 100;
-      } else if (spot === 'vs-squeeze') {
-        const cut = 24.5 + vTight;
-        if (sc >= cut + 5.5) { ai = effBB <= 35 ? 85 : 25; ra = 100 - ai; }
-        else if (sc >= cut + 2.5) { ra = 60; ca = 30; fo = 10; }
-        else if (sc >= cut - 0.5) { ca = 50; fo = 50; }
-        else fo = 100;
-      } else if (spot === 'vs-3bet') {
-        const cut = 27.5 + vTight * 0.8;
-        if (sc >= cut + 5) { ai = 55; ra = 45; }
-        else if (sc >= cut + 1.5) { ra = 30; ca = 55; fo = 15; }
-        else if (sc >= cut - 1.0) { ca = 35; fo = 65; }
-        else fo = 100;
-      } else { // vs-4bet
-        const cut = 32.5;
-        if (sc >= cut + 4) { ai = 95; ca = 5; }
-        else if (sc >= cut + 1) { ai = 55; ca = 25; fo = 20; }
-        else if (sc >= cut - 2) { ca = 25; fo = 75; }
-        else fo = 100;
-      }
-      const tot = ai + ra + ca + fo || 1;
-      return { allin: Math.round(ai*100/tot), raise: Math.round(ra*100/tot), call: Math.round(ca*100/tot), fold: Math.max(0, 100 - Math.round(ai*100/tot) - Math.round(ra*100/tot) - Math.round(ca*100/tot)) };
+    function getPreflopGTOFreq(lbl, pos, spot, vPos, effBB) {
+      const sc = handStrengthPreflop(lbl);
+      const posLoose = { UTG:0,'UTG+1':1.2,'UTG+2':2.0,LJ:2.8,HJ:4.2,CO:6.2,BTN:9.0,SB:7.0,BB:5.5 }[pos]||3;
+      const vTight = { UTG:3.2,'UTG+1':2.5,'UTG+2':2.0,LJ:1.4,HJ:0.8,CO:0,BTN:-1.4,SB:-0.6,BB:0 }[vPos]||0;
+      const dAdj = effBB<25 ? 2.5 : effBB<60 ? 0.8 : 0;
+      let ai=0, ra=0, ca=0, fo=0;
+      if (spot==='rfi') { const c=20.5-posLoose+dAdj*0.4; if(effBB<22&&sc>=c+2.5){ai=sc>=c+6?90:55;ra=100-ai;} else if(sc>=c+1.5)ra=100; else if(sc>=c-1.5){ra=Math.round((sc-(c-1.5))/3*100);ca=pos==='SB'?100-ra:0;fo=100-ra-ca;} else fo=100; }
+      else if (spot==='vs-limp') { const c=21.5-posLoose*0.6; if(sc>=c+2)ra=100; else if(sc>=c-2){ra=40;ca=50;fo=10;} else if(sc>=c-5){ca=65;fo=35;} else fo=100; }
+      else if (spot==='vs-open') { const c=22.5+vTight-(pos==='BB'?3.5:pos==='BTN'?1.5:0); if(sc>=c+6.5){ai=effBB<=30?70:15;ra=100-ai;} else if(sc>=c+3.2){ra=65;ca=35;} else if(sc>=c-0.5){ca=75;ra=15;fo=10;} else if(sc>=c-2.5){ca=35;fo=65;} else fo=100; }
+      else if (spot==='vs-squeeze') { const c=24.5+vTight; if(sc>=c+5.5){ai=effBB<=35?85:25;ra=100-ai;} else if(sc>=c+2.5){ra=60;ca=30;fo=10;} else if(sc>=c-0.5){ca=50;fo=50;} else fo=100; }
+      else if (spot==='vs-3bet') { const c=27.5+vTight*0.8; if(sc>=c+5){ai=55;ra=45;} else if(sc>=c+1.5){ra=30;ca=55;fo=15;} else if(sc>=c-1){ca=35;fo=65;} else fo=100; }
+      else { const c=32.5; if(sc>=c+4){ai=95;ca=5;} else if(sc>=c+1){ai=55;ca=25;fo=20;} else if(sc>=c-2){ca=25;fo=75;} else fo=100; }
+      const t = ai+ra+ca+fo || 1;
+      const a = Math.round(ai*100/t), r = Math.round(ra*100/t), cl = Math.round(ca*100/t);
+      return { allin:a, raise:r, call:cl, fold:Math.max(0, 100-a-r-cl) };
     }
-
-    function gtoGradient(f) {
-      const a = f.allin, r = a + f.raise, c = r + f.call;
-      return `linear-gradient(to right, #7f1d1d 0% ${a}%, #dc2626 ${a}% ${r}%, #16a34a ${r}% ${c}%, #1d4ed8 ${c}% 100%)`;
-    }
-
-    let currentSurvivingCombos = [];
-    let selectedGtoLabel = 'AKs';
-
+    function gtoGradient(f) { const a=f.allin, r=a+f.raise, c=r+f.call; return `linear-gradient(to right, #7f1d1d 0% ${a}%, #dc2626 ${a}% ${r}%, #16a34a ${r}% ${c}%, #1d4ed8 ${c}% 100%)`; }
+    let currentSurvivingCombos = [], selectedGtoLabel = 'AKs';
     function renderRangeCalc() {
       const actorSel = document.getElementById('rc-actor');
-      if (actorSel.options.length !== state.numPlayers) {
-        actorSel.innerHTML = state.seats.map(s => `<option value="${s.id}">${s.name} (${s.role})</option>`).join('');
-      }
-      const actorId = Number(actorSel.value || 0);
-      const actor = state.seats[actorId] || state.seats[0];
+      if (actorSel.options.length !== state.numPlayers) actorSel.innerHTML = state.seats.map(s=>`<option value="${s.id}">${s.name} (${s.role})</option>`).join('');
+      const actor = state.seats[Number(actorSel.value||0)] || state.seats[0];
       const street = document.getElementById('rc-street').value;
       let spot = document.getElementById('rc-spot').value;
-      const villainPos = document.getElementById('rc-villain-pos').value;
-      const effBB = Math.min(...state.seats.filter(s => !s.folded).map(s => s.stackBB + s.betStreetBB), actor.stackBB + actor.betStreetBB);
-
+      const vPos = document.getElementById('rc-villain-pos').value;
+      const effBB = Math.min(...state.seats.filter(s=>!s.folded).map(s=>s.stackBB+s.betStreetBB), actor.stackBB+actor.betStreetBB);
       if (spot === 'auto') {
-        const preRaises = state.actionLog.filter(a => a.street === 'preflop' && (a.action === 'raise' || a.action === 'allin')).length;
-        const preLimps = state.actionLog.filter(a => a.street === 'preflop' && a.action === 'call').length;
-        spot = preRaises >= 3 ? 'vs-4bet' : preRaises === 2 ? 'vs-3bet' : (preRaises === 1 && preLimps >= 1) ? 'vs-squeeze' : preRaises === 1 ? 'vs-open' : preLimps >= 1 ? 'vs-limp' : 'rfi';
+        const pr = state.actionLog.filter(a=>a.street==='preflop'&&(a.action==='raise'||a.action==='allin')).length;
+        const pl = state.actionLog.filter(a=>a.street==='preflop'&&a.action==='call').length;
+        spot = pr>=3?'vs-4bet':pr===2?'vs-3bet':(pr===1&&pl>=1)?'vs-squeeze':pr===1?'vs-open':pl>=1?'vs-limp':'rfi';
       }
-
-      const visBoard = state.board.filter(Boolean).slice(0, street === 'preflop' ? 0 : street === 'flop' ? 3 : street === 'turn' ? 4 : 5);
-      const blockers = new Set([...visBoard, ...(actor.isHero ? [] : state.seats[0].cards)]);
-
-      // Résumé de la ligne d'action active
-      const lineStr = state.actionLog.length
-        ? state.actionLog.map(a => `${a.role} ${a.action}${a.amountBB>0?' '+fmtNum(a.amountBB)+'BB':''}`).join(' → ')
-        : `${actor.role} (${spot.toUpperCase()}) vs ${villainPos}`;
-      document.getElementById('rc-action-line').textContent = lineStr;
+      const visB = state.board.filter(Boolean).slice(0, street==='preflop'?0:street==='flop'?3:street==='turn'?4:5);
+      const blockers = new Set([...visB, ...(actor.isHero?[]:state.seats[0].cards)]);
+      document.getElementById('rc-action-line').textContent = state.actionLog.length ? state.actionLog.map(a=>`${a.role} ${a.action}${a.amountBB>0?' '+fmtNum(a.amountBB)+'BB':''}`).join(' → ') : `${actor.role} (${spot.toUpperCase()}) vs ${vPos}`;
       document.getElementById('rc-eff-depth').textContent = fmtBB(effBB);
-
-      // Filtrage des combos survivants (Préflop + Post-flop séquentiel + blockers)
-      const catCounts = { strong: 0, medium: 0, draw: 0, air: 0 };
-      currentSurvivingCombos = [];
-      const matrixEl = document.getElementById('gto-matrix');
-      let cellsHTML = '';
-
-      for (let r = 0; r < 13; r++) {
-        for (let c = 0; c < 13; c++) {
-          const lbl = handLabelAt(r, c);
-          const f = getPreflopGTOFreq(lbl, actor.role, spot, villainPos, effBB);
-          const weight = (f.allin + f.raise + f.call) / 100;
-          const validCombos = expandCombos(lbl).filter(([c1, c2]) => !blockers.has(c1) && !blockers.has(c2));
-
-          let survivingForCell = 0;
-          if (weight > 0.05 && validCombos.length > 0) {
-            if (visBoard.length >= 3) {
-              for (const combo of validCombos) {
-                const ev = evaluate7([...combo, ...visBoard]);
-                const isStrong = ev.cat >= 2;
-                const isMed = ev.cat === 1;
-                if (isStrong) catCounts.strong += weight;
-                else if (isMed) catCounts.medium += weight;
-                else {
-                  // Détection simple flush draw
-                  const sc = { s:0, h:0, d:0, c:0 };
-                  [...combo, ...visBoard].forEach(cd => sc[cd[1]]++);
-                  if (Math.max(sc.s, sc.h, sc.d, sc.c) === 4) catCounts.draw += weight;
-                  else catCounts.air += weight;
-                }
-                currentSurvivingCombos.push(combo);
-                survivingForCell++;
-              }
-            } else {
-              survivingForCell = validCombos.length;
-              for (const combo of validCombos) currentSurvivingCombos.push(combo);
-              catCounts[weight > 0.7 ? 'strong' : 'medium'] += validCombos.length * weight;
-            }
+      const cat = { strong:0, medium:0, draw:0, air:0 }; currentSurvivingCombos = [];
+      let html = '';
+      for (let r=0;r<13;r++) for (let c=0;c<13;c++) {
+        const lbl = handLabelAt(r,c), f = getPreflopGTOFreq(lbl, actor.role, spot, vPos, effBB);
+        const w = (f.allin+f.raise+f.call)/100, vc = expandCombos(lbl).filter(([a,b])=>!blockers.has(a)&&!blockers.has(b));
+        if (w>0.05 && vc.length) {
+          for (const cb of vc) {
+            currentSurvivingCombos.push(cb);
+            if (visB.length>=3) {
+              const ev = evaluate7([...cb,...visB]);
+              if (ev.cat>=2) cat.strong+=w; else if (ev.cat===1) cat.medium+=w; else cat.air+=w;
+            } else cat[w>0.7?'strong':'medium'] += w;
           }
-
-          const sel = lbl === selectedGtoLabel ? 'selected' : '';
-          cellsHTML += `<button type="button" data-gto="${lbl}" class="gto-cell ${sel} ${validCombos.length===0?'empty':''}" style="background:${gtoGradient(f)};" title="${lbl}: AI ${f.allin}% / R ${f.raise}% / C ${f.call}% / F ${f.fold}%">${lbl}</button>`;
         }
+        html += `<button type="button" data-gto="${lbl}" class="gto-cell ${lbl===selectedGtoLabel?'selected':''} ${vc.length===0?'empty':''}" style="background:${gtoGradient(f)};">${lbl}</button>`;
       }
-      matrixEl.innerHTML = cellsHTML;
-      matrixEl.querySelectorAll('.gto-cell').forEach(btn => {
-        btn.onclick = () => { selectedGtoLabel = btn.dataset.gto; showGtoCellDetail(selectedGtoLabel, actor.role, spot, villainPos, effBB); matrixEl.querySelectorAll('.gto-cell').forEach(x => x.classList.toggle('selected', x === btn)); };
-      });
-      showGtoCellDetail(selectedGtoLabel, actor.role, spot, villainPos, effBB);
-
-      const totCombos = currentSurvivingCombos.length;
-      document.getElementById('rc-combos-count').textContent = `${totCombos} / 1326 (${(totCombos*100/1326).toFixed(1)}%)`;
-
-      const totW = (catCounts.strong + catCounts.medium + catCounts.draw + catCounts.air) || 1;
-      document.getElementById('rc-strength-bars').innerHTML = [
-        ['Mains fortes (2P+ / Premiums)', catCounts.strong, '#dc2626'],
-        ['Mains moyennes (Paire / Défense)', catCounts.medium, '#16a34a'],
-        ['Tirages (FD / Combo)', catCounts.draw, '#eab308'],
-        ['Air / Bluffs', catCounts.air, '#1d4ed8']
-      ].map(([lbl, val, col]) => {
-        const pct = ((val / totW) * 100).toFixed(1);
-        return `<div><div class="flex justify-between"><span>${lbl}</span><strong>${pct}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col};"></div></div></div>`;
-      }).join('');
-
-      // Indicateurs EV / SPR / MDF / Pot Odds
+      const mEl = document.getElementById('gto-matrix'); mEl.innerHTML = html;
+      mEl.querySelectorAll('.gto-cell').forEach(btn => btn.onclick = () => { selectedGtoLabel = btn.dataset.gto; showGtoDetail(selectedGtoLabel, actor.role, spot, vPos, effBB); mEl.querySelectorAll('.gto-cell').forEach(x=>x.classList.toggle('selected',x===btn)); });
+      showGtoDetail(selectedGtoLabel, actor.role, spot, vPos, effBB);
+      document.getElementById('rc-combos-count').textContent = `${currentSurvivingCombos.length} / 1326 (${(currentSurvivingCombos.length*100/1326).toFixed(1)}%)`;
+      const tw = (cat.strong+cat.medium+cat.draw+cat.air)||1;
+      document.getElementById('rc-strength-bars').innerHTML = [['Mains fortes',cat.strong,'#dc2626'],['Mains moyennes',cat.medium,'#16a34a'],['Tirages',cat.draw,'#eab308'],['Air / Bluffs',cat.air,'#1d4ed8']].map(([l,v,col])=>{const p=(v/tw*100).toFixed(1);return `<div><div class="flex justify-between"><span>${l}</span><strong>${p}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${col};"></div></div></div>`;}).join('');
       const toCall = rHalf(Math.max(0, state.currentBetBB - state.seats[0].betStreetBB));
-      const potOdds = (state.potBB + toCall) > 0 ? (toCall / (state.potBB + toCall)) * 100 : 0;
-      const spr = state.potBB > 0 ? effBB / state.potBB : 0;
-      const mdf = toCall > 0 ? (state.potBB / (state.potBB + toCall)) * 100 : 100;
-      document.getElementById('ev-pot-odds').textContent = `${potOdds.toFixed(1)}%`;
-      document.getElementById('ev-spr').textContent = spr.toFixed(1);
-      document.getElementById('ev-mdf').textContent = `${mdf.toFixed(1)}%`;
+      document.getElementById('ev-pot-odds').textContent = `${((state.potBB+toCall)>0?toCall/(state.potBB+toCall)*100:0).toFixed(1)}%`;
+      document.getElementById('ev-spr').textContent = `${(state.potBB>0?effBB/state.potBB:0).toFixed(1)}`;
+      document.getElementById('ev-mdf').textContent = `${(toCall>0?state.potBB/(state.potBB+toCall)*100:100).toFixed(1)}%`;
+    }
+    function showGtoDetail(lbl, pos, spot, vPos, effBB) {
+      const f = getPreflopGTOFreq(lbl, pos, spot, vPos, effBB);
+      document.getElementById('gto-cell-detail').innerHTML = `<strong>${lbl}</strong> (${pos}) : <span style="color:#fca5a5;">AI ${f.allin}%</span> • <span style="color:#f87171;">R ${f.raise}%</span> • <span style="color:#4ade80;">C ${f.call}%</span> • <span style="color:#60a5fa;">F ${f.fold}%</span>`;
     }
 
-    function showGtoCellDetail(lbl, pos, spot, villainPos, effBB) {
-      const f = getPreflopGTOFreq(lbl, pos, spot, villainPos, effBB);
-      document.getElementById('gto-cell-detail').innerHTML =
-        `<strong>${lbl}</strong> (${pos} · ${spot}) : <span style="color:#fca5a5;">All-in ${f.allin}%</span> • <span style="color:#f87171;">Raise ${f.raise}%</span> • <span style="color:#4ade80;">Call ${f.call}%</span> • <span style="color:#60a5fa;">Fold ${f.fold}%</span>`;
-    }
-
-    /* =====================================================================
-       ONGLET 3 : ÉQUITÉS & MATCHUPS (TABLEAUX + MONTE CARLO 2→5 MAINS)
-       ===================================================================== */
+    /* ÉQUITÉS & MATCHUPS */
     const DRAWS_DATA = [
-      ['Paire servie → Brelan', 2],
-      ['Gutshot (quinte ventrale)', 4],
-      ['1 Paire → Double paire / Brelan', 5],
-      ['Two Overcards (2 surcartes)', 6],
-      ['Gutshot + 1 Overcard / Brelan→Full (Flop)', 7],
-      ['OESD (bilatérale) / Double Gutshot', 8],
-      ['Flush Draw (tirage couleur)', 9],
-      ['Gutshot + 2 Overcards / Brelan→Full (Turn)', 10],
-      ['Flush Draw + Gutshot', 12],
-      ['Flush Draw + Paire', 14],
-      ['Flush Draw + OESD ou 2 Overcards', 15],
-      ['Flush Draw + OESD + Paire', 17]
+      ['Paire servie → Brelan',2], ['Gutshot (ventrale)',4], ['1 Paire → 2P / Brelan',5], ['Two Overcards',6],
+      ['Gutshot + 1 Overcard',7], ['OESD (bilatérale)',8], ['Flush Draw (couleur)',9], ['Gutshot + 2 Overcards',10],
+      ['Flush Draw + Gutshot',12], ['Flush Draw + Paire',14], ['Flush Draw + OESD / 2 OC',15], ['Flush Draw + OESD + Paire',17]
     ];
     const MATCHUPS_PRESETS = [
-      ['Higher pair vs Lower pair', 'AA vs KK', ['As','Ah'], ['Ks','Kh'], '81,9%', '17,6%', '0,5%'],
-      ['Higher pair vs Lower pair (loin)', 'KK vs 22', ['Ks','Kh'], ['2s','2h'], '82,6%', '17,0%', '0,4%'],
-      ['Pair vs Two Overcards offsuit', '88 vs AKo', ['8s','8h'], ['Ad','Kc'], '54,9%', '44,5%', '0,6%'],
-      ['Pair vs Two Overcards suited', '88 vs AKs', ['8s','8h'], ['As','Ks'], '52,4%', '47,0%', '0,6%'],
-      ['Pair vs One Overcard', 'JJ vs A9o', ['Js','Jh'], ['Ad','9c'], '71,1%', '28,3%', '0,6%'],
-      ['Pair vs Two Undercards', 'JJ vs T9s', ['Js','Jh'], ['Ts','9s'], '79,1%', '20,3%', '0,6%'],
-      ['Pair vs Shared Rank + Overcard', 'KK vs AKo', ['Ks','Kh'], ['Ad','Kc'], '69,8%', '29,3%', '0,9%'],
-      ['Pair vs Shared Rank + Undercard', 'AA vs AKo', ['As','Ah'], ['Ad','Kc'], '92,6%', '6,4%', '1,0%'],
-      ['Same High Card, Higher Kicker', 'AKo vs AQo', ['As','Kd'], ['Ah','Qc'], '73,6%', '24,1%', '2,3%'],
-      ['Same High Card, Suited Kicker', 'AKs vs AQs', ['As','Ks'], ['Ah','Qh'], '70,2%', '27,6%', '2,2%'],
-      ['Same High Card, Dominated', 'AKo vs KJo', ['As','Kd'], ['Kh','Jc'], '74,2%', '24,4%', '1,4%'],
-      ['Two Overcards vs Two Undercards', 'AKo vs QJo', ['As','Kd'], ['Qh','Jc'], '65,0%', '34,4%', '0,6%'],
-      ['Two Overcards vs Connected Under', 'AKo vs JTs', ['As','Kd'], ['Jh','Th'], '61,0%', '38,4%', '0,6%'],
-      ['Same Cards / Split', 'AKo vs AKo', ['As','Kd'], ['Ah','Kc'], '2,2%', '2,2%', '95,6%']
+      ['Higher pair vs Lower pair','AA vs KK',['As','Ah'],['Ks','Kh'],'81,9%','17,6%','0,5%'],
+      ['Higher pair vs Low pair','KK vs 22',['Ks','Kh'],['2s','2h'],'82,6%','17,0%','0,4%'],
+      ['Pair vs 2 Overcards off','88 vs AKo',['8s','8h'],['Ad','Kc'],'54,9%','44,5%','0,6%'],
+      ['Pair vs 2 Overcards suited','88 vs AKs',['8s','8h'],['As','Ks'],'52,4%','47,0%','0,6%'],
+      ['Pair vs 1 Overcard','JJ vs A9o',['Js','Jh'],['Ad','9c'],'71,1%','28,3%','0,6%'],
+      ['Pair vs 2 Undercards','JJ vs T9s',['Js','Jh'],['Ts','9s'],'79,1%','20,3%','0,6%'],
+      ['Pair vs Shared Rank + OC','KK vs AKo',['Ks','Kh'],['Ad','Kc'],'69,8%','29,3%','0,9%'],
+      ['Pair vs Shared Rank + UC','AA vs AKo',['As','Ah'],['Ad','Kc'],'92,6%','6,4%','1,0%'],
+      ['Higher Kicker off','AKo vs AQo',['As','Kd'],['Ah','Qc'],'73,6%','24,1%','2,3%'],
+      ['Higher Kicker suited','AKs vs AQs',['As','Ks'],['Ah','Qh'],'70,2%','27,6%','2,2%'],
+      ['Dominated High Card','AKo vs KJo',['As','Kd'],['Kh','Jc'],'74,2%','24,4%','1,4%'],
+      ['2 Overcards vs 2 Under','AKo vs QJo',['As','Kd'],['Qh','Jc'],'65,0%','34,4%','0,6%'],
+      ['Suited Connectors vs OC','AKo vs JTs',['As','Kd'],['Jh','Th'],'61,0%','38,4%','0,6%'],
+      ['Same Cards / Split','AKo vs AKo',['As','Kd'],['Ah','Kc'],'2,2%','2,2%','95,6%']
     ];
-
-    let eqHands = [['As','Ah'], ['Ks','Kh']];
-    let eqBoard = [null, null, null, null, null];
-
+    let eqHands = [['As','Ah'],['Ks','Kh']], eqBoard = [null,null,null,null,null];
     function renderEqTables() {
-      document.getElementById('draws-table-body').innerHTML = DRAWS_DATA.map(([name, outs]) => {
-        const ft = (outs / 47) * 100;
-        const tr = (outs / 46) * 100;
-        const fr = (1 - ((47 - outs) / 47) * ((46 - outs) / 46)) * 100;
-        const odds = ((46 - outs) / outs).toFixed(1).replace('.', ',');
-        return `<tr>
-          <td class="font-bold">${name}</td>
-          <td><span class="badge badge-gold">${outs}</span></td>
-          <td>${ft.toFixed(1).replace('.', ',')}%</td>
-          <td>${tr.toFixed(1).replace('.', ',')}%</td>
-          <td class="font-extrabold text-emerald">${fr.toFixed(1).replace('.', ',')}%</td>
-          <td>${odds} : 1</td>
-          <td class="text-muted">${Math.min(100, outs*4)}% / ${Math.min(100, outs*2)}%</td>
-        </tr>`;
-      }).join('');
-
-      document.getElementById('matchups-table-body').innerHTML = MATCHUPS_PRESETS.map((m, idx) => `
-        <tr>
-          <td class="font-bold">${m[0]}</td>
-          <td><span class="badge">${m[1]}</span></td>
-          <td class="font-extrabold text-emerald">${m[4]}</td>
-          <td class="font-bold text-amber">${m[5]}</td>
-          <td class="text-dim">${m[6]}</td>
-          <td><button type="button" onclick="loadMatchupPreset(${idx})" class="btn-xs btn-gold">Charger</button></td>
-        </tr>`).join('');
+      document.getElementById('draws-table-body').innerHTML = DRAWS_DATA.map(([n,o]) => `<tr><td class="font-bold">${n}</td><td><span class="badge badge-gold">${o}</span></td><td>${(o/47*100).toFixed(1).replace('.',',')}%</td><td>${(o/46*100).toFixed(1).replace('.',',')}%</td><td class="font-extrabold text-emerald">${((1-((47-o)/47)*((46-o)/46))*100).toFixed(1).replace('.',',')}%</td><td>${((46-o)/o).toFixed(1).replace('.',',')} : 1</td><td class="text-muted">${Math.min(100,o*4)}% / ${Math.min(100,o*2)}%</td></tr>`).join('');
+      document.getElementById('matchups-table-body').innerHTML = MATCHUPS_PRESETS.map((m,i) => `<tr><td class="font-bold">${m[0]}</td><td><span class="badge">${m[1]}</span></td><td class="font-extrabold text-emerald">${m[4]}</td><td class="font-bold text-amber">${m[5]}</td><td class="text-dim">${m[6]}</td><td><button type="button" onclick="loadMatchupPreset(${i})" class="btn-xs btn-gold">Charger</button></td></tr>`).join('');
     }
-    function loadMatchupPreset(idx) {
-      const m = MATCHUPS_PRESETS[idx];
-      eqHands = [[...m[2]], [...m[3]]];
-      eqBoard = [null, null, null, null, null];
-      renderEqHands();
-      document.getElementById('eq-hands-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      runMatchupMonteCarlo();
-    }
+    function loadMatchupPreset(i) { const m = MATCHUPS_PRESETS[i]; eqHands = [[...m[2]],[...m[3]]]; eqBoard = [null,null,null,null,null]; renderEqHands(); runMatchupMonteCarlo(); }
     function renderEqHands() {
       document.getElementById('eq-add-hand').disabled = eqHands.length >= 5;
-      document.getElementById('eq-hands-container').innerHTML = eqHands.map((h, i) => `
-        <div class="subpanel flex items-center justify-between gap-2" style="border-left:4px solid ${HAND_COLORS[i]};">
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-xs" style="color:${HAND_COLORS[i]};">Main ${i + 1}</span>
-            <button type="button" onclick="openCardPicker('eq-hand', ${i})" style="background:none;border:none;padding:0;gap:4px;">
-              ${cardHTML(h[0], 'sm')}${cardHTML(h[1], 'sm')}
-            </button>
-          </div>
-          <div class="flex gap-1">
-            <button type="button" onclick="openCardPicker('eq-hand', ${i})" class="btn-xs">Choisir</button>
-            ${eqHands.length > 2 ? `<button type="button" onclick="eqHands.splice(${i},1);renderEqHands();" class="btn-xs btn-danger">Retirer</button>` : ''}
-          </div>
-        </div>`).join('');
-
-      document.getElementById('eq-board-slots').innerHTML = eqBoard.map((c, i) =>
-        `<button type="button" onclick="openCardPicker('eq-board')" style="background:none;border:none;padding:0;">${cardHTML(c, 'xs')}</button>`).join('');
-      const bc = eqBoard.filter(Boolean).length;
-      document.getElementById('eq-board-summary').textContent = bc === 0 ? 'Préflop (0 carte)' : `${bc} carte(s) au board`;
+      document.getElementById('eq-hands-container').innerHTML = eqHands.map((h,i) => `<div class="subpanel flex items-center justify-between gap-2" style="border-left:4px solid ${HAND_COLORS[i]};"><div class="flex items-center gap-2"><span class="font-extrabold text-xs" style="color:${HAND_COLORS[i]};">Main ${i+1}</span><button type="button" onclick="openCardPicker('eq-hand',${i})" style="background:none;border:none;padding:0;gap:4px;">${cardHTML(h[0],'sm')}${cardHTML(h[1],'sm')}</button></div><div class="flex gap-1"><button type="button" onclick="openCardPicker('eq-hand',${i})" class="btn-xs">Choisir</button>${eqHands.length>2?`<button type="button" onclick="eqHands.splice(${i},1);renderEqHands();" class="btn-xs btn-danger">Retirer</button>`:''}</div></div>`).join('');
+      document.getElementById('eq-board-slots').innerHTML = eqBoard.map(c => `<button type="button" onclick="openCardPicker('eq-board')" style="background:none;border:none;padding:0;">${cardHTML(c,'xs')}</button>`).join('');
+      document.getElementById('eq-board-summary').textContent = eqBoard.filter(Boolean).length===0 ? 'Préflop (0 carte)' : `${eqBoard.filter(Boolean).length} carte(s)`;
     }
-
     async function runMatchupMonteCarlo() {
       if (eqHands.some(h => !h[0] || !h[1])) { toast('Choisissez les 2 cartes de chaque main.'); return; }
-      const totalIter = Number(document.getElementById('eq-iterations').value) || 25000;
-      const fixedBoard = eqBoard.filter(Boolean);
-      const used = new Set([...fixedBoard, ...eqHands.flat()]);
-      const deckBase = [];
-      for (const s of SUITS) for (const r of RANKS) { const c = r + s; if (!used.has(c)) deckBase.push(c); }
-      const nH = eqHands.length, need = 5 - fixedBoard.length;
-      const wins = new Array(nH).fill(0), ties = new Array(nH).fill(0), eq = new Array(nH).fill(0);
-      const cats = Array.from({ length: nH }, () => new Array(9).fill(0));
-
-      const pw = document.getElementById('eq-progress-wrap'), pb = document.getElementById('eq-progress-bar'), pt = document.getElementById('eq-progress-text');
+      const total = Number(document.getElementById('eq-iterations').value)||25000;
+      const fixed = eqBoard.filter(Boolean), used = new Set([...fixed,...eqHands.flat()]);
+      const deckBase = []; for(const s of SUITS) for(const r of RANKS) { const c=r+s; if(!used.has(c)) deckBase.push(c); }
+      const nH=eqHands.length, need=5-fixed.length, wins=new Array(nH).fill(0), ties=new Array(nH).fill(0), eq=new Array(nH).fill(0);
+      const pw=document.getElementById('eq-progress-wrap'), pb=document.getElementById('eq-progress-bar'), pt=document.getElementById('eq-progress-text');
       pw.classList.remove('hidden');
-      const batch = 2500;
-      for (let done = 0; done < totalIter; done += batch) {
-        const end = Math.min(totalIter, done + batch);
-        for (let it = done; it < end; it++) {
-          const d = deckBase.slice();
-          for (let k = 0; k < need; k++) { const j = k + Math.floor(Math.random() * (d.length - k)); const tmp = d[k]; d[k] = d[j]; d[j] = tmp; }
-          const board = need > 0 ? fixedBoard.concat(d.slice(0, need)) : fixedBoard;
-          let best = -1, winners = [];
-          for (let h = 0; h < nH; h++) {
-            const ev = evaluate7([...eqHands[h], ...board]);
-            cats[h][ev.cat]++;
-            if (ev.score > best) { best = ev.score; winners = [h]; }
-            else if (ev.score === best) winners.push(h);
-          }
-          if (winners.length === 1) { wins[winners[0]]++; eq[winners[0]]++; }
-          else { const sh = 1 / winners.length; for (const w of winners) { ties[w]++; eq[w] += sh; } }
+      for (let done=0; done<total; done+=2500) {
+        const end = Math.min(total, done+2500);
+        for (let it=done; it<end; it++) {
+          const d=deckBase.slice(); for(let k=0;k<need;k++){const j=k+Math.floor(Math.random()*(d.length-k));const t=d[k];d[k]=d[j];d[j]=t;}
+          const b=need>0?fixed.concat(d.slice(0,need)):fixed; let best=-1, ws=[];
+          for (let h=0;h<nH;h++){const sc=evaluate7([...eqHands[h],...b]).score;if(sc>best){best=sc;ws=[h];}else if(sc===best)ws.push(h);}
+          if(ws.length===1){wins[ws[0]]++;eq[ws[0]]++;}else{const sh=1/ws.length;ws.forEach(w=>{ties[w]++;eq[w]+=sh;});}
         }
-        const pct = Math.round((end / totalIter) * 100);
-        pb.style.width = `${pct}%`; pt.textContent = `Simulation : ${end.toLocaleString('fr-FR')} / ${totalIter.toLocaleString('fr-FR')} (${pct}%)`;
-        await new Promise(r => setTimeout(r, 0));
+        const pct=Math.round(end/total*100); pb.style.width=`${pct}%`; pt.textContent=`${end.toLocaleString('fr-FR')} / ${total.toLocaleString('fr-FR')} (${pct}%)`;
+        await new Promise(r=>setTimeout(r,0));
       }
       pw.classList.add('hidden');
-      document.getElementById('eq-results-container').innerHTML = eqHands.map((h, i) => {
-        const ep = (eq[i] / totalIter * 100).toFixed(2).replace('.', ',');
-        const wp = (wins[i] / totalIter * 100).toFixed(2).replace('.', ',');
-        const tp = (ties[i] / totalIter * 100).toFixed(2).replace('.', ',');
-        const topCat = cats[i].map((cnt, ci) => `${HAND_CAT_FR[ci]}: ${(cnt/totalIter*100).toFixed(1)}%`).filter((_, ci) => cats[i][ci] > totalIter*0.02).join(' · ');
-        return `<div class="subpanel flex-col gap-1.5" style="border-left:4px solid ${HAND_COLORS[i]};">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><strong style="color:${HAND_COLORS[i]};">Main ${i+1}</strong> ${cardHTML(h[0],'xs')}${cardHTML(h[1],'xs')}</div>
-            <div class="text-sm tabular"><strong style="color:${HAND_COLORS[i]};">Équité : ${ep}%</strong> • Victoire : ${wp}% • Partage : ${tp}%</div>
-          </div>
-          <div class="bar-track"><div class="bar-fill" style="width:${(eq[i]/totalIter*100).toFixed(1)}%;background:${HAND_COLORS[i]};"></div></div>
-          <div class="text-2xs text-dim tabular">${topCat}</div>
-        </div>`;
-      }).join('');
+      document.getElementById('eq-results-container').innerHTML = eqHands.map((h,i) => `<div class="subpanel flex-col gap-1" style="border-left:4px solid ${HAND_COLORS[i]};"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><strong style="color:${HAND_COLORS[i]};">Main ${i+1}</strong> ${cardHTML(h[0],'xs')}${cardHTML(h[1],'xs')}</div><div class="text-sm tabular"><strong style="color:${HAND_COLORS[i]};">Équité : ${(eq[i]/total*100).toFixed(2).replace('.',',')}%</strong> • Win ${(wins[i]/total*100).toFixed(1)}% • Tie ${(ties[i]/total*100).toFixed(1)}%</div></div><div class="bar-track"><div class="bar-fill" style="width:${(eq[i]/total*100).toFixed(1)}%;background:${HAND_COLORS[i]};"></div></div></div>`).join('');
     }
 
-    /* =====================================================================
-       SÉLECTEUR UNIVERSEL DE CARTES 13×4 (ZÉRO DOUBLON)
-       ===================================================================== */
-    let cpMode = 'hero', cpHandIdx = 0, cpTemp = [];
-    function openCardPicker(mode, idx = 0) {
-      cpMode = mode; cpHandIdx = idx;
-      if (mode === 'hero') { cpTemp = [...state.seats[0].cards]; document.getElementById('cp-title').textContent = 'Vos cartes Hero (max 2)'; }
-      else if (mode === 'board') { cpTemp = state.board.filter(Boolean); document.getElementById('cp-title').textContent = 'Board Table Live (max 5)'; }
-      else if (mode === 'eq-hand') { cpTemp = eqHands[idx].filter(Boolean); document.getElementById('cp-title').textContent = `Main ${idx+1} — Choisir 2 cartes`; }
-      else { cpTemp = eqBoard.filter(Boolean); document.getElementById('cp-title').textContent = 'Board Matchup (0, 3, 4 ou 5 cartes)'; }
+    /* CARD PICKER 13x4 */
+    let cpMode='hero', cpHandIdx=0, cpTemp=[];
+    function openCardPicker(mode, idx=0) {
+      cpMode=mode; cpHandIdx=idx;
+      cpTemp = mode==='hero'?[...state.seats[0].cards]:mode==='board'?state.board.filter(Boolean):mode==='eq-hand'?eqHands[idx].filter(Boolean):eqBoard.filter(Boolean);
+      document.getElementById('cp-title').textContent = mode==='hero'?'Vos cartes Hero':mode==='board'?'Board Table Live':mode==='eq-hand'?`Main ${idx+1}`:'Board Matchup';
       renderCardPicker(); document.getElementById('card-picker-modal').classList.remove('hidden');
     }
-    function getPickerBlockedSet() {
-      const s = new Set();
-      if (cpMode === 'hero') state.board.filter(Boolean).forEach(c => s.add(c));
-      else if (cpMode === 'board') state.seats[0].cards.forEach(c => s.add(c));
-      else if (cpMode === 'eq-hand') {
-        eqBoard.filter(Boolean).forEach(c => s.add(c));
-        eqHands.forEach((h, i) => { if (i !== cpHandIdx) h.filter(Boolean).forEach(c => s.add(c)); });
-      } else eqHands.flat().filter(Boolean).forEach(c => s.add(c));
-      return s;
-    }
     function renderCardPicker() {
-      const maxLen = (cpMode === 'board' || cpMode === 'eq-board') ? 5 : 2;
-      const blocked = getPickerBlockedSet();
-      document.getElementById('cp-selected').innerHTML = cpTemp.length
-        ? cpTemp.map(c => `<button type="button" onclick="cpTemp=cpTemp.filter(x=>x!=='${c}');renderCardPicker();" style="background:none;border:none;padding:0;">${cardHTML(c,'sm')}</button>`).join('')
-        : `<span class="text-xs text-dim">Sélectionnez jusqu'à ${maxLen} cartes.</span>`;
-      document.getElementById('cp-grid').innerHTML = SUITS.map(st => `<div class="grid grid-13 gap-1">` + RANKS.map(rk => {
-        const code = rk + st, dis = blocked.has(code), sel = cpTemp.includes(code);
-        return `<button type="button" ${dis?'disabled':''} onclick="togglePickerCard('${code}',${maxLen})" style="min-height:36px;padding:1px;font-size:10px;background:${sel?'#eab308':dis?'rgba(255,255,255,0.04)':'#f8fafc'};color:${sel?'#061a14':dis?'#475569':(st==='h'||st==='d'?'#dc2626':st==='c'?'#047857':'#0f172a')};">${rk==='T'?'10':rk}${SUIT_SYMBOL[st]}</button>`;
-      }).join('') + `</div>`).join('');
-    }
-    function togglePickerCard(c, maxLen) {
-      if (cpTemp.includes(c)) cpTemp = cpTemp.filter(x => x !== c);
-      else if (cpTemp.length < maxLen) cpTemp.push(c);
-      renderCardPicker();
+      const maxLen = (cpMode==='board'||cpMode==='eq-board')?5:2;
+      const blocked = new Set();
+      if(cpMode==='hero') state.board.filter(Boolean).forEach(c=>blocked.add(c));
+      else if(cpMode==='board') state.seats[0].cards.forEach(c=>blocked.add(c));
+      else if(cpMode==='eq-hand'){eqBoard.filter(Boolean).forEach(c=>blocked.add(c));eqHands.forEach((h,i)=>{if(i!==cpHandIdx)h.filter(Boolean).forEach(c=>blocked.add(c));});}
+      else eqHands.flat().filter(Boolean).forEach(c=>blocked.add(c));
+      document.getElementById('cp-selected').innerHTML = cpTemp.length ? cpTemp.map(c=>`<button type="button" onclick="cpTemp=cpTemp.filter(x=>x!=='${c}');renderCardPicker();" style="background:none;border:none;padding:0;">${cardHTML(c,'sm')}</button>`).join('') : `<span class="text-xs text-dim">Sélectionnez jusqu'à ${maxLen} cartes.</span>`;
+      document.getElementById('cp-grid').innerHTML = SUITS.map(st=>`<div class="grid grid-13 gap-1">`+RANKS.map(rk=>{const cd=rk+st,dis=blocked.has(cd),sel=cpTemp.includes(cd);return `<button type="button" ${dis?'disabled':''} onclick="if(cpTemp.includes('${cd}'))cpTemp=cpTemp.filter(x=>x!=='${cd}');else if(cpTemp.length<${maxLen})cpTemp.push('${cd}');renderCardPicker();" style="min-height:36px;padding:1px;font-size:10px;background:${sel?'#eab308':dis?'rgba(255,255,255,0.04)':'#f8fafc'};color:${sel?'#061a14':dis?'#475569':(st==='h'||st==='d'?'#dc2626':st==='c'?'#047857':'#0f172a')};">${rk==='T'?'10':rk}${SUIT_SYMBOL[st]}</button>`;}).join('')+`</div>`).join('');
     }
 
     /* =====================================================================
-       MOTEUR VISION HYBRIDE 5 ÉTAGES & CALIBRATION 52 CARTES
-       (Avec les 4 correctifs obligatoires conservés à l'identique)
+       OVERHAULED FULL-CARD RGB CAMERA CALIBRATION & 2-STEP TEST ENGINE
+       (Direct RGB color feed — ZERO left-corner crop, ZERO B&W pixelation!)
        ===================================================================== */
     const cam = {
-      active: false, facing: 'environment', detectedFacing: 'environment', deviceId: '',
-      mirrorPreview: false, rotationDeg: 0, mirrorCapture: false,
-      stream: null, timer: null, lastExt: null, lastThumb: ''
+      active: false, facing: 'environment', detectedFacing: 'environment',
+      deviceId: '', mirrorPreview: false, rotationDeg: 0, mirrorCapture: false,
+      stream: null, testTimer: null
     };
-
-    function detectCameraFacing(track, deviceLabel = '', requestedFacingMode = 'environment') {
-      try {
-        const fm = track?.getSettings?.().facingMode;
-        if (fm === 'environment') return 'environment';
-        if (fm === 'user') return 'user';
-      } catch (e) {}
-      const lbl = String(deviceLabel || track?.label || '');
-      if (/(back|rear|arri[eè]re|environment|world|extern|principal|t[eé]l[eé]|macro|main)/i.test(lbl)) return 'environment';
-      if (/(front|avant|user|selfie|facetime|true\s?depth)/i.test(lbl)) return 'user';
-      return requestedFacingMode === 'user' ? 'user' : 'environment';
+    function detectCameraFacing(track, label='', req='environment') {
+      try { const fm = track?.getSettings?.().facingMode; if (fm==='environment'||fm==='user') return fm; } catch(e){}
+      const s = String(label || track?.label || '');
+      if (/(back|rear|arri[eè]re|environment|world|extern|principal|macro|main)/i.test(s)) return 'environment';
+      if (/(front|avant|user|selfie|facetime)/i.test(s)) return 'user';
+      return req === 'user' ? 'user' : 'environment';
     }
     function applyCameraTransform() {
-      const v = document.getElementById('cam-video'), badge = document.getElementById('cam-facing-badge');
-      if (v) {
-        v.classList.toggle('is-mirrored', Boolean(cam.mirrorPreview));
-        v.style.transform = cam.mirrorPreview ? 'scaleX(-1)' : 'none';
-      }
-      if (badge) {
-        badge.textContent = cam.detectedFacing === 'environment'
-          ? 'Caméra ARRIÈRE — Normale (non inversée)'
-          : 'Caméra AVANT — Aperçu miroir';
-        badge.className = `badge ${cam.detectedFacing === 'environment' ? 'badge-emerald' : 'badge-gold'}`;
+      const v = document.getElementById('cam-video'), b = document.getElementById('cam-facing-badge');
+      if (v) { v.classList.toggle('is-mirrored', Boolean(cam.mirrorPreview)); v.style.transform = cam.mirrorPreview ? 'scaleX(-1)' : 'none'; }
+      if (b) {
+        b.textContent = cam.detectedFacing==='environment' ? 'Caméra ARRIÈRE — Normale (non inversée)' : 'Caméra AVANT — Aperçu miroir';
+        b.className = `badge ${cam.detectedFacing==='environment'?'badge-emerald':'badge-gold'}`;
       }
     }
-    // Correctif #3 : drawVec28 complet
-    function drawVec28(vec, canvasId) {
-      const c = document.getElementById(canvasId);
-      if (!c) return;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
-      if (!vec || vec.length < 784) return;
-      const cw = c.width / 28, ch = c.height / 28;
-      ctx.fillStyle = '#0f172a';
-      for (let y = 0; y < 28; y++) for (let x = 0; x < 28; x++) if (vec[y*28 + x] > 0.5) ctx.fillRect(x*cw, y*ch, cw + 0.3, ch + 0.3);
-    }
-    // Correctif #3 : saveTemplateSample complet
-    function saveTemplateSample(rk, st, ext, thumb, source = 'manual') {
-      if (!ext?.ok) return;
-      if (rk) {
-        if (!templatesStore.ranks[rk]) templatesStore.ranks[rk] = [];
-        templatesStore.ranks[rk].push({ vec: Array.from(ext.rankVec), thumb, source, createdAt: Date.now() });
-        if (templatesStore.ranks[rk].length > 5) templatesStore.ranks[rk].shift();
-      }
-      if (st) {
-        if (!templatesStore.suits[st]) templatesStore.suits[st] = [];
-        templatesStore.suits[st].push({ vec: Array.from(ext.suitVec), thumb, source, createdAt: Date.now() });
-        if (templatesStore.suits[st].length > 5) templatesStore.suits[st].shift();
-      }
-      if (rk && st) templatesStore.cards52[rk + st] = thumb;
-      try { localStorage.setItem(LS_TPL_KEY, JSON.stringify(templatesStore)); } catch (e) {}
-      renderCalibGrid52();
-    }
-    function ncc28(a, b) {
-      let mA = 0, mB = 0; for (let i = 0; i < 784; i++) { mA += a[i]; mB += b[i]; }
-      mA /= 784; mB /= 784; let num = 0, nA = 0, nB = 0;
-      for (let i = 0; i < 784; i++) { const da = a[i]-mA, db = b[i]-mB; num += da*db; nA += da*da; nB += db*db; }
-      return (nA < 1e-4 || nB < 1e-4) ? 0 : num / Math.sqrt(nA * nB);
-    }
-    // Correctif #2 : matchHybridLocal complet sans troncature syntaxique
-    function matchHybridLocal(rankVec, suitVec) {
-      const rankScores = RANKS.map(r => {
-        const arr = templatesStore.ranks[r] || [];
-        if (!arr.length) return { code: r, score: -1 };
-        const best = Math.max(...arr.map(s => ncc28(rankVec, s.vec)));
-        return { code: r, score: best };
-      }).filter(x => x.score >= 0).sort((a,b) => b.score - a.score);
-
-      const suitScores = SUITS.map(s => {
-        const arr = templatesStore.suits[s] || [];
-        if (!arr.length) return { code: s, score: -1 };
-        const best = Math.max(...arr.map(x => ncc28(suitVec, x.vec)));
-        return { code: s, score: best };
-      }).filter(x => x.score >= 0).sort((a,b) => b.score - a.score);
-
-      if (!rankScores.length || !suitScores.length) return { calibrated: false };
-      const chosenR = rankScores[0], chosenS = suitScores[0];
-      const rMargin = chosenR.score - (rankScores[1]?.score ?? 0);
-      const sMargin = chosenS.score - (suitScores[1]?.score ?? 0);
-      return {
-        calibrated: true,
-        rank: chosenR.code, suit: chosenS.code,
-        rScore: chosenR.score, sScore: chosenS.score,
-        rMargin, sMargin,
-        confident: chosenR.score >= 0.72 && chosenS.score >= 0.70 && rMargin >= 0.06 && sMargin >= 0.06
-      };
-    }
-
-    // Correctif #4 : startCamStream & populateCameras alignés sur track.getSettings().deviceId
     async function populateCameras() {
       const sel = document.getElementById('cam-device-select');
       try {
-        const list = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
-        sel.innerHTML = list.map((d, i) => `<option value="${d.deviceId}">${d.label || 'Caméra '+(i+1)}</option>`).join('');
-        const activeTrack = cam.stream?.getVideoTracks?.()[0];
-        const activeId = activeTrack?.getSettings?.().deviceId || '';
+        const list = (await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+        sel.innerHTML = list.map((d,i)=>`<option value="${d.deviceId}">${d.label||'Caméra '+(i+1)}</option>`).join('');
+        const activeId = cam.stream?.getVideoTracks?.()[0]?.getSettings?.().deviceId || '';
         if (activeId) cam.deviceId = activeId;
         if (cam.deviceId) sel.value = cam.deviceId;
-      } catch (e) {}
+      } catch(e){}
     }
-    async function startCamStream(useDev = false) {
-      if (cam.timer) { clearInterval(cam.timer); cam.timer = null; }
-      if (cam.stream) { try { cam.stream.getTracks().forEach(t => t.stop()); } catch (e) {} cam.stream = null; }
+    async function startCamStream(useDev=false) {
+      if (cam.testTimer) { clearInterval(cam.testTimer); cam.testTimer = null; }
+      if (cam.stream) { try { cam.stream.getTracks().forEach(t=>t.stop()); } catch(e){} cam.stream = null; }
       const v = document.getElementById('cam-video');
       const cons = useDev && cam.deviceId
-        ? { video: { deviceId: { exact: cam.deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }
-        : { video: { facingMode: { ideal: cam.facing }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false };
+        ? { video: { deviceId:{ exact:cam.deviceId }, width:{ ideal:1280 }, height:{ ideal:720 } }, audio:false }
+        : { video: { facingMode:{ ideal:cam.facing }, width:{ ideal:1280 }, height:{ ideal:720 } }, audio:false };
       try {
         cam.stream = await navigator.mediaDevices.getUserMedia(cons);
         v.srcObject = cam.stream; await v.play();
         const track = cam.stream.getVideoTracks()[0];
         const activeId = track?.getSettings?.().deviceId || '';
         if (activeId) cam.deviceId = activeId;
-        cam.detectedFacing = detectCameraFacing(track, track?.label || '', cam.facing);
-        // Caméra arrière STRICTEMENT non inversée ; caméra avant conserve son aperçu miroir selfie
-        if (cam.detectedFacing === 'environment') {
-          cam.mirrorPreview = false; cam.rotationDeg = 0; cam.mirrorCapture = false;
-        } else {
-          cam.mirrorPreview = true; cam.rotationDeg = 0; cam.mirrorCapture = false;
-        }
+        cam.detectedFacing = detectCameraFacing(track, track?.label||'', cam.facing);
+        // Rear camera strictly non-mirrored; front camera keeps selfie mirror
+        if (cam.detectedFacing === 'environment') { cam.mirrorPreview=false; cam.rotationDeg=0; cam.mirrorCapture=false; }
+        else { cam.mirrorPreview=true; cam.rotationDeg=0; cam.mirrorCapture=false; }
         applyCameraTransform();
         await populateCameras();
-        cam.timer = setInterval(runVisionTick, 180);
-      } catch (e) {
-        document.getElementById('calib-reason-text').textContent = 'Caméra indisponible ou permission refusée (HTTPS requis).';
-        state.visionLogs.unshift(`${new Date().toLocaleTimeString('fr-FR')} : Erreur caméra`);
-      }
+      } catch(e) { toast('Caméra indisponible ou permission refusée.'); }
     }
-    function runVisionTick() {
-      if (!cam.active) return;
-      const v = document.getElementById('cam-video'); if (!v.videoWidth) return;
-      const wc = document.getElementById('cam-work-canvas'); wc.width = 56; wc.height = 84;
-      const wctx = wc.getContext('2d', { willReadFrequently: true });
-      wctx.save();
-      wctx.clearRect(0, 0, 56, 84);
-      if (cam.mirrorCapture) { wctx.translate(56, 0); wctx.scale(-1, 1); }
-      wctx.drawImage(v, v.videoWidth*0.3, v.videoHeight*0.25, v.videoWidth*0.4, v.videoHeight*0.5, 0, 0, 56, 84);
-      wctx.restore();
-      cam.lastThumb = wc.toDataURL('image/jpeg', 0.6);
-      const rc = document.getElementById('calib-roi-canvas');
-      if (rc) rc.getContext('2d').drawImage(wc, 0, 0, 48, 72);
+    // Captures the FULL centered 2:3 card in real RGB color
+    function captureFullCardRGB() {
+      const v = document.getElementById('cam-video');
+      if (!v || !v.videoWidth) return null;
+      const vw = v.videoWidth, vh = v.videoHeight;
+      const cw = Math.min(vw * 0.56, vh * 0.62 * (2/3)), ch = cw * 1.5;
+      const sx = (vw - cw) / 2, sy = (vh - ch) / 2;
+      const wc = document.getElementById('cam-work-canvas');
+      wc.width = 48; wc.height = 72;
+      const ctx = wc.getContext('2d', { willReadFrequently:true });
+      ctx.save();
+      if (cam.mirrorCapture) { ctx.translate(48,0); ctx.scale(-1,1); }
+      ctx.drawImage(v, sx, sy, cw, ch, 0, 0, 48, 72);
+      ctx.restore();
+      const thumb = wc.toDataURL('image/jpeg', 0.72);
+      const data = ctx.getImageData(0, 0, 48, 72).data;
 
-      const data = wctx.getImageData(0, 0, 56, 84).data;
-      const rankVec = new Float32Array(784), suitVec = new Float32Array(784);
-      let dark = 0;
-      for (let y = 0; y < 28; y++) for (let x = 0; x < 28; x++) {
-        const iR = ((y + 6) * 56 + (x + 14)) * 4;
-        const gR = 0.299*data[iR] + 0.587*data[iR+1] + 0.114*data[iR+2];
-        if (gR < 115) { rankVec[y*28 + x] = 1; dark++; }
-        const iS = ((y + 42) * 56 + (x + 14)) * 4;
-        const gS = 0.299*data[iS] + 0.587*data[iS+1] + 0.114*data[iS+2];
-        if (gS < 115) suitVec[y*28 + x] = 1;
+      // Downsampled 16x24 RGB descriptor + natural Red/Black chrominance ratio
+      const desc = [];
+      let redScore = 0, darkScore = 0;
+      for (let y=0; y<24; y++) for (let x=0; x<16; x++) {
+        const idx = ((y*3+1)*48 + (x*3+1))*4;
+        const r = data[idx]/255, g = data[idx+1]/255, b = data[idx+2]/255;
+        desc.push(r, g, b);
+        if (r > g + 0.14 && r > b + 0.14 && r > 0.32) redScore++;
+        if (r < 0.35 && g < 0.35 && b < 0.35) darkScore++;
       }
-      const ok = dark > 25 && dark < 650;
-      cam.lastExt = { ok, rankVec, suitVec };
-      drawVec28(ok ? rankVec : null, 'calib-rank-canvas');
-      drawVec28(ok ? suitVec : null, 'calib-suit-canvas');
+      const isRed = redScore >= Math.max(8, darkScore * 0.55);
+      return { thumb, desc, isRed, redScore, darkScore };
+    }
+    function rgbSim(a, b) {
+      let sum = 0;
+      for (let i=0; i<a.length; i++) { const d = a[i]-b[i]; sum += d*d; }
+      const rmse = Math.sqrt(sum / a.length);
+      return Math.max(0, 1 - rmse * 2.1);
+    }
+    function matchBank(desc, bankObj, filterKeys = null) {
+      const keys = filterKeys || Object.keys(bankObj);
+      const out = [];
+      for (const k of keys) {
+        const samples = bankObj[k] || [];
+        if (!samples.length) continue;
+        const best = Math.max(...samples.map(s => rgbSim(desc, s.desc)));
+        out.push({ key: k, score: best, count: samples.length });
+      }
+      return out.sort((a,b) => b.score - a.score);
+    }
+    function runTwoStepTest() {
+      const cap = captureFullCardRGB();
+      if (!cap) return;
       const box = document.getElementById('aim-box'), badge = document.getElementById('aim-status-badge');
+      const colorHint = cap.isRed ? 'ROUGE (♥/♦)' : 'NOIR (♠/♣)';
+
+      // Path A: Suit -> Rank (independently from entire banks, boosted by RGB Red/Black hint)
+      const suitKeys = Object.keys(rgbBanks.suits).filter(k => rgbBanks.suits[k].length > 0);
+      const rankKeys = Object.keys(rgbBanks.ranks).filter(k => rgbBanks.ranks[k].length > 0);
+      const suitsA = matchBank(cap.desc, rgbBanks.suits, suitKeys).map(x => {
+        const isSuitRed = x.key==='h'||x.key==='d';
+        return { ...x, score: Math.min(1, x.score + (isSuitRed===cap.isRed ? 0.08 : -0.10)) };
+      }).sort((a,b)=>b.score-a.score);
+      const ranksA = matchBank(cap.desc, rgbBanks.ranks, rankKeys);
+
+      // Path B: Rank -> Suit (reverse order verification)
+      const ranksB = matchBank(cap.desc, rgbBanks.ranks, rankKeys);
+      const suitsB = matchBank(cap.desc, rgbBanks.suits, suitKeys);
+
+      const topSA = suitsA[0], topRA = ranksA[0];
+      const topRB = ranksB[0], topSB = suitsB[0];
+      document.getElementById('test-path-a').innerHTML =
+        `RGB : <strong>${colorHint}</strong><br/>1) Couleur : ${topSA ? `<strong>${SUIT_SYMBOL[topSA.key]} ${SUIT_FR[topSA.key]}</strong> (${Math.round(topSA.score*100)}%)` : '<em>Banque vide</em>'}<br/>2) Hauteur : ${topRA ? `<strong>${topRA.key}</strong> (${Math.round(topRA.score*100)}%)` : '<em>Banque vide</em>'}`;
+      document.getElementById('test-path-b').innerHTML =
+        `1) Hauteur : ${topRB ? `<strong>${topRB.key}</strong> (${Math.round(topRB.score*100)}%)` : '<em>Banque vide</em>'}<br/>2) Couleur : ${topSB ? `<strong>${SUIT_SYMBOL[topSB.key]} ${SUIT_FR[topSB.key]}</strong> (${Math.round(topSB.score*100)}%)` : '<em>Banque vide</em>'}`;
+
       box.classList.remove('aim-idle','aim-amber','aim-green');
-      if (!ok) { box.classList.add('aim-idle'); badge.textContent = 'En attente'; return; }
-      const m = matchHybridLocal(rankVec, suitVec);
-      if (m.calibrated && m.confident) {
-        box.classList.add('aim-green'); badge.textContent = `✅ ${m.rank}${SUIT_SYMBOL[m.suit]}`;
-        document.getElementById('calib-match-text').textContent = `${m.rank}${SUIT_SYMBOL[m.suit]} (${Math.round(m.rScore*100)}%)`;
-        document.getElementById('calib-reason-text').textContent = 'Reconnaissance locale confirmée.';
+      const finalB = document.getElementById('test-final-badge'), cc = document.getElementById('test-crosscheck');
+      if (!topSA || !topRA) {
+        box.classList.add('aim-amber'); badge.textContent = colorHint;
+        finalB.textContent = 'Banques incomplètes'; cc.textContent = 'Ajoutez au moins une photo dans Banque Couleurs ET Banque Hauteurs.';
+        return;
+      }
+      const match = (topSA.key === topSB.key) && (topRA.key === topRB.key);
+      const conf = Math.round(((topSA.score + topRA.score)/2)*100);
+      if (match && conf >= 65) {
+        box.classList.add('aim-green'); badge.textContent = `✅ ${topRA.key}${SUIT_SYMBOL[topSA.key]}`;
+        finalB.textContent = `✅ ${topRA.key}${SUIT_SYMBOL[topSA.key]} (${conf}%)`;
+        finalB.className = 'badge badge-emerald';
+        cc.innerHTML = `<strong class="text-emerald">Validation croisée cohérente :</strong> Les deux chemins (Couleur→Hauteur et Hauteur→Couleur) confirment <strong>${topRA.key}${SUIT_SYMBOL[topSA.key]}</strong> (${conf}%).`;
       } else {
-        box.classList.add('aim-amber'); badge.textContent = 'Carte détectée';
-        document.getElementById('calib-match-text').textContent = m.calibrated ? `${m.rank}${SUIT_SYMBOL[m.suit]} (doute)` : 'Non calibré';
-        document.getElementById('calib-reason-text').textContent = 'Appuyez sur Calibrer pour enregistrer.';
+        box.classList.add('aim-amber'); badge.textContent = `⚠️ ${topRA.key}${SUIT_SYMBOL[topSA.key]}?`;
+        finalB.textContent = `⚠️ Conflit / faible conf. (${conf}%)`;
+        finalB.className = 'badge badge-amber';
+        cc.innerHTML = `<strong class="text-amber">Validation croisée divergente :</strong> Chemin A = ${topRA.key}${SUIT_SYMBOL[topSA.key]} vs Chemin B = ${topRB.key}${SUIT_SYMBOL[topSB.key]}. Ajoutez des photos sous différents angles.`;
       }
     }
-    async function escalateGemini() {
-      if (!state.userApiKey) return null;
-      state.visionLogs.unshift(`${new Date().toLocaleTimeString('fr-FR')} : Escalade Gemini sollicitée`);
-      return null;
+    function renderBanksUI() {
+      document.getElementById('bank-suits-grid').innerHTML = SUITS.map(s => {
+        const arr = rgbBanks.suits[s] || [];
+        return `<div class="bank-card"><div class="flex justify-between items-center"><strong class="text-xs">${SUIT_SYMBOL[s]} ${SUIT_FR[s]}</strong><span class="badge">${arr.length}</span></div><div class="flex flex-wrap gap-1">${arr.map((it,idx)=>`<div class="thumb-wrap"><img src="${it.thumb}" class="thumb-img" alt="${s}"/><button type="button" class="thumb-del" onclick="rgbBanks.suits['${s}'].splice(${idx},1);saveBanks();renderBanksUI();">×</button></div>`).join('')||'<span class="text-2xs text-dim">Aucune photo</span>'}</div></div>`;
+      }).join('');
+      document.getElementById('bank-ranks-grid').innerHTML = RANKS.map(r => {
+        const arr = rgbBanks.ranks[r] || [];
+        return `<div class="bank-card"><div class="flex justify-between items-center"><strong class="text-xs">${r==='T'?'10':r} (${RANK_FR[r]})</strong><span class="badge">${arr.length}</span></div><div class="flex flex-wrap gap-1">${arr.map((it,idx)=>`<div class="thumb-wrap"><img src="${it.thumb}" class="thumb-img" alt="${r}"/><button type="button" class="thumb-del" onclick="rgbBanks.ranks['${r}'].splice(${idx},1);saveBanks();renderBanksUI();">×</button></div>`).join('')||'<span class="text-2xs text-dim">Aucune photo</span>'}</div></div>`;
+      }).join('');
     }
-    function doSaveCap() {
-      const rk = document.getElementById('calib-sel-rank').value;
-      const st = document.getElementById('calib-sel-suit').value;
-      if (!cam.lastExt?.ok) { toast('Placez une carte nette dans le cadre.'); return; }
-      saveTemplateSample(rk, st, cam.lastExt, cam.lastThumb, 'manual');
-      toast(`Carte calibrée : ${rk==='T'?'10':rk}${SUIT_SYMBOL[st]}`);
-    }
-    function renderCalibGrid52() {
-      const el = document.getElementById('calib-grid-52');
-      if (!el) return;
-      el.innerHTML = SUITS.flatMap(st => RANKS.map(rk => {
-        const c = rk + st, th = templatesStore.cards52[c];
-        return `<div class="calib-grid-tile ${th?'done':''}" onclick="document.getElementById('calib-sel-rank').value='${rk}';document.getElementById('calib-sel-suit').value='${st}';">
-          <div class="text-2xs font-bold">${rk==='T'?'10':rk}${SUIT_SYMBOL[st]}</div>
-          ${th ? `<img src="${th}" alt="${c}" class="thumb-img"/>` : ''}
-        </div>`;
-      })).join('');
+    function switchCamSubtab(tab) {
+      document.getElementById('cam-panel-suits').classList.toggle('hidden', tab!=='suits');
+      document.getElementById('cam-panel-ranks').classList.toggle('hidden', tab!=='ranks');
+      document.getElementById('cam-panel-test').classList.toggle('hidden', tab!=='test');
+      document.getElementById('cam-tab-suits').classList.toggle('seg-active', tab==='suits');
+      document.getElementById('cam-tab-ranks').classList.toggle('seg-active', tab==='ranks');
+      document.getElementById('cam-tab-test').classList.toggle('seg-active', tab==='test');
     }
     function closeCameraModal() {
       cam.active = false;
-      if (cam.timer) { clearInterval(cam.timer); cam.timer = null; }
-      if (cam.stream) { try { cam.stream.getTracks().forEach(t => t.stop()); } catch (e) {} cam.stream = null; }
+      if (cam.testTimer) { clearInterval(cam.testTimer); cam.testTimer = null; }
+      if (cam.stream) { try { cam.stream.getTracks().forEach(t=>t.stop()); } catch(e){} cam.stream = null; }
       document.getElementById('camera-modal').classList.add('hidden');
     }
 
-    /* =====================================================================
-       COFFRE-FORT LOCAL ZERO-KNOWLEDGE (Web Crypto API)
-       ===================================================================== */
+    /* ZERO-KNOWLEDGE LOCAL VAULT */
     function bufToB64(b) { return btoa(String.fromCharCode(...new Uint8Array(b))); }
     function b64ToBuf(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
     async function deriveKeys(pass, salt) {
@@ -1966,35 +1535,27 @@
       return { authHash: bufToB64(bytes.slice(0,32)), mek };
     }
 
-    /* =====================================================================
-       CONFORMITÉ JURIDIQUE EXHAUSTIVE & ROUTE #/admin
-       ===================================================================== */
+    /* LEGAL & NAVIGATION */
     const LEGAL_TEXTS = {
-      mentions: `<p><strong>Mentions légales (LCEN, loi n° 2004-575 art. 6 III) :</strong><br/>Éditeur : [NOM_OU_RAISON_SOCIALE] • Siège : [ADRESSE_SIEGE] • SIRET/RCS : [SIRET_RCS] • Directeur de la publication : [DIRECTEUR_PUBLICATION] • Hébergeur : [HEBERGEUR_NOM_ADRESSE_TEL] • Contact : [EMAIL_CONTACT].</p>`,
-      cgu: `<p><strong>CGU :</strong> Outil éducatif gratuit d'entraînement au poker live hors argent réel. Usage personnel conforme aux lois applicables.</p>`,
-      cgv: `<p><strong>CGV :</strong> Application actuellement gratuite (0 € TTC). Pour toute offre payante future : prix TTC affichés, droit de rétractation de 14 jours (ou renoncement exprès au contenu numérique immédiat) et médiateur de la consommation : [EMAIL_CONTACT].</p>`,
-      rgpd: `<p><strong>RGPD (UE 2016/679) :</strong> Finalité : entraînement poker et calibration locale (base légale : consentement / exécution du service). Durée : stockage local tant que l'utilisateur ne le purge pas. Sous-traitant optionnel : API Google Gemini uniquement si l'utilisateur saisit sa propre clé (CCT). Droits d'accès, rectification, effacement, portabilité, opposition : [EMAIL_CONTACT] ou CNIL (www.cnil.fr).</p>`,
-      cookies: `<p><strong>Cookies (CNIL) :</strong> Zéro traceur publicitaire. Le stockage local conserve uniquement vos préférences et calibrations après choix explicite.</p>`,
-      aiact: `<p><strong>AI Act (UE 2024/1689) :</strong> L'escalade IA optionnelle (Étage 3) fait appel à un modèle de vision générative déclaré de façon transparente.</p>`,
-      dsa: `<p><strong>DSA (UE 2022/2065) :</strong> Point de contact unique et signalement : [EMAIL_CONTACT].</p>`,
-      accessibilite: `<p><strong>Accessibilité (WCAG AA / RGAA) :</strong> Contrastes élevés, cibles tactiles ≥ 44 px, labels ARIA et navigation clavier.</p>`,
-      ccpa: `<p><strong>Droit international privé &amp; CCPA/CPRA :</strong> Aucune donnée personnelle vendue ni partagée.</p>`,
-      pi: `<p><strong>Propriété intellectuelle (CPI, Convention de Berne, OMPI) :</strong> Code, algorithmes, matrices et design system protégés. Scraping, extraction, copie ou rétro-ingénierie interdits sans autorisation écrite.</p>`
+      mentions:`<p><strong>Mentions légales (LCEN) :</strong> Éditeur : [NOM_OU_RAISON_SOCIALE] • Siège : [ADRESSE_SIEGE] • SIRET/RCS : [SIRET_RCS] • Contact : [EMAIL_CONTACT].</p>`,
+      cgu:`<p><strong>CGU :</strong> Outil éducatif gratuit d'entraînement au poker live hors argent réel.</p>`,
+      rgpd:`<p><strong>RGPD (UE 2016/679) :</strong> Stockage local chiffré. Aucune vente de données. Contact : [EMAIL_CONTACT] / CNIL.</p>`,
+      aiact:`<p><strong>AI Act (UE 2024/1689) :</strong> Escalade optionnelle Gemini Vision uniquement si l'utilisateur saisit sa propre clé API.</p>`,
+      pi:`<p><strong>Propriété intellectuelle :</strong> Code, matrices et design protégés. Copie ou scraping interdits.</p>`
     };
-    function openLegal(tab = 'mentions') {
+    function openLegal(tab='mentions') {
       document.getElementById('legal-modal').classList.remove('hidden');
       document.getElementById('legal-body').innerHTML = LEGAL_TEXTS[tab] || LEGAL_TEXTS.mentions;
-      document.querySelectorAll('.legal-tab').forEach(b => b.classList.toggle('seg-active', b.dataset.tab === tab));
+      document.querySelectorAll('.legal-tab').forEach(b=>b.classList.toggle('seg-active', b.dataset.tab===tab));
     }
-
     function switchMainTab(tab) {
       state.activeTab = tab;
-      document.getElementById('view-table').classList.toggle('hidden', tab !== 'table');
-      document.getElementById('view-calc').classList.toggle('hidden', tab !== 'calc');
-      document.getElementById('view-eq').classList.toggle('hidden', tab !== 'eq');
-      document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.toggle('tab-active', b.dataset.mainTab === tab));
-      if (tab === 'calc') renderRangeCalc();
-      if (tab === 'eq') { renderEqTables(); renderEqHands(); }
+      document.getElementById('view-table').classList.toggle('hidden', tab!=='table');
+      document.getElementById('view-calc').classList.toggle('hidden', tab!=='calc');
+      document.getElementById('view-eq').classList.toggle('hidden', tab!=='eq');
+      document.querySelectorAll('.main-tab-btn').forEach(b=>b.classList.toggle('tab-active', b.dataset.mainTab===tab));
+      if (tab==='calc') renderRangeCalc();
+      if (tab==='eq') { renderEqTables(); renderEqHands(); }
     }
     function handleRoute() {
       const isAdmin = location.hash === '#/admin';
@@ -2004,209 +1565,174 @@
         document.getElementById('view-calc').classList.add('hidden');
         document.getElementById('view-eq').classList.add('hidden');
         const vRaw = localStorage.getItem(LS_VAULT_KEY);
-        document.getElementById('admin-diag-info').innerHTML = `
-          <div>Joueurs : <strong>${state.numPlayers}</strong> • Blindes : <strong>${state.sbChips}/${state.bbChips}</strong></div>
-          <div>Clé API locale : <strong>${state.userApiKey ? 'Configurée' : 'Non configurée'}</strong></div>
-          <div>Coffre Zero-Knowledge : <strong>${vRaw ? 'Blob chiffré présent (illisible)' : 'Aucun'}</strong></div>`;
+        document.getElementById('admin-diag-info').innerHTML = `<div>Joueurs : <strong>${state.numPlayers}</strong></div><div>Banque Couleurs : <strong>${Object.values(rgbBanks.suits).reduce((s,a)=>s+a.length,0)} photos</strong></div><div>Banque Hauteurs : <strong>${Object.values(rgbBanks.ranks).reduce((s,a)=>s+a.length,0)} photos</strong></div><div>Coffre : <strong>${vRaw?'Blob chiffré présent':'Vide'}</strong></div>`;
         document.getElementById('admin-api-key').value = state.userApiKey;
-        document.getElementById('admin-premium-toggle').checked = state.premiumEnabled;
-        document.getElementById('admin-output').textContent = JSON.stringify({
-          visionLogs: state.visionLogs,
-          vaultBlobPreview: vRaw ? JSON.parse(vRaw).ct?.slice(0, 64) + '…' : null
-        }, null, 2);
+        document.getElementById('admin-output').textContent = JSON.stringify({ visionLogs: state.visionLogs }, null, 2);
       } else switchMainTab(state.activeTab);
     }
     window.addEventListener('hashchange', handleRoute);
 
-    /* =====================================================================
-       INITIALISATION & ÉCOUTEURS
-       ===================================================================== */
+    /* INIT */
     window.addEventListener('DOMContentLoaded', () => {
-      loadConfig();
+      loadAll();
       state.seats = initSeats(state.numPlayers, state.startStackBB);
       startNewHand(false);
-      renderEqTables();
-      renderEqHands();
-      document.getElementById('calib-sel-rank').innerHTML = RANKS.map(r => `<option value="${r}">${r==='T'?'10':r} (${RANK_FR[r]})</option>`).join('');
-      document.getElementById('calib-sel-suit').innerHTML = SUITS.map(s => `<option value="${s}">${SUIT_SYMBOL[s]} ${SUIT_FR[s]}</option>`).join('');
-      renderCalibGrid52();
+      renderEqTables(); renderEqHands();
+      document.getElementById('bank-rank-select').innerHTML = RANKS.map(r=>`<option value="${r}">${r==='T'?'10':r} (${RANK_FR[r]})</option>`).join('');
+      renderBanksUI();
 
-      // Navigation 3 onglets
-      document.querySelectorAll('.main-tab-btn').forEach(b => b.onclick = () => { if (location.hash === '#/admin') location.hash = '#/'; switchMainTab(b.dataset.mainTab); });
-      document.getElementById('btn-jump-calc-range').onclick = () => switchMainTab('calc');
+      document.querySelectorAll('.main-tab-btn').forEach(b=>b.onclick=()=>{if(location.hash==='#/admin')location.hash='#/';switchMainTab(b.dataset.mainTab);});
+      document.getElementById('btn-jump-calc-range').onclick=()=>switchMainTab('calc');
 
-      // Option A : Tapis uniquement en BB (synchronisée barre + modale)
-      const syncBBOnly = val => { state.heroStackBBOnly = Boolean(val); saveConfig(); renderTable(); };
-      document.getElementById('opt-hero-bb-only-bar').onchange = e => syncBBOnly(e.target.checked);
-      document.getElementById('opt-hero-bb-only-modal').onchange = e => syncBBOnly(e.target.checked);
+      const syncBB = val => { state.heroStackBBOnly = Boolean(val); saveConfig(); renderTable(); };
+      document.getElementById('opt-hero-bb-only-bar').onchange=e=>syncBB(e.target.checked);
+      document.getElementById('opt-hero-bb-only-modal').onchange=e=>syncBB(e.target.checked);
+      document.getElementById('btn-hdr-bb-toggle').onclick=()=>syncBB(!state.heroStackBBOnly);
 
-      // Option B : Préréglage tapis de départ (tous les joueurs)
-      document.querySelectorAll('.stack-preset-btn').forEach(b => b.onclick = () => {
-        document.getElementById('preset-stack-input').value = b.dataset.presetStack;
-        document.getElementById('preset-stack-unit').value = 'bb';
-        applyAllStartStack(Number(b.dataset.presetStack));
+      document.querySelectorAll('.stack-preset-btn').forEach(b=>b.onclick=()=>{document.getElementById('preset-stack-input').value=b.dataset.presetStack;document.getElementById('preset-stack-unit').value='bb';applyAllStartStack(Number(b.dataset.presetStack));});
+      document.getElementById('btn-apply-start-stack').onclick=()=>{const r=Number(document.getElementById('preset-stack-input').value)||100;applyAllStartStack(document.getElementById('preset-stack-unit').value==='chips'?chipsToBB(r):r);};
+
+      document.getElementById('act-fold').onclick=()=>logAction(state.actingSeat,'fold');
+      document.getElementById('act-check').onclick=()=>logAction(state.actingSeat,'check');
+      document.getElementById('act-call').onclick=()=>logAction(state.actingSeat,'call');
+      document.getElementById('act-raise-confirm').onclick=()=>logAction(state.actingSeat,'raise',parseFloat(document.getElementById('raise-slider').value));
+      document.getElementById('raise-slider').oninput=updateRaiseLabel;
+      document.querySelectorAll('.preset-btn').forEach(btn=>btn.onclick=()=>{
+        const a=state.seats[state.actingSeat],minR=state.currentBetBB===0?1:rHalf(state.currentBetBB+Math.max(1,state.lastFullRaiseBB)),maxT=rHalf(a.betStreetBB+a.stackBB),p=btn.dataset.preset;
+        const t=p==='p33'?state.potBB*0.33+state.currentBetBB:p==='p50'?state.potBB*0.5+state.currentBetBB:p==='p75'?state.potBB*0.75+state.currentBetBB:p==='pot'?state.potBB+state.currentBetBB:p==='allin'?maxT:minR;
+        document.getElementById('raise-slider').value=rHalf(Math.min(maxT,Math.max(minR,t)));updateRaiseLabel();
       });
-      document.getElementById('btn-apply-start-stack').onclick = () => {
-        const raw = Number(document.getElementById('preset-stack-input').value) || 100;
-        const unit = document.getElementById('preset-stack-unit').value;
-        applyAllStartStack(unit === 'chips' ? chipsToBB(raw) : raw);
+      document.getElementById('btn-undo').onclick=()=>{if(!state.historyStack.length)return;Object.assign(state,JSON.parse(state.historyStack.pop()));document.getElementById('btn-undo').disabled=state.historyStack.length===0;renderTable();};
+      document.getElementById('btn-next-hand').onclick=()=>startNewHand(true);
+      document.getElementById('btn-set-board').onclick=()=>openCardPicker('board');
+      document.getElementById('btn-set-hero-cards').onclick=()=>openCardPicker('hero');
+      const openCam = () => { cam.active=true; document.getElementById('camera-modal').classList.remove('hidden'); startCamStream(false); };
+      document.getElementById('btn-scan-hero').onclick=openCam;
+      document.getElementById('btn-open-calib').onclick=openCam;
+
+      // Camera & Calibration Listeners
+      document.getElementById('cam-close').onclick=closeCameraModal;
+      document.getElementById('cam-switch-facing').onclick=()=>{cam.facing=cam.detectedFacing==='environment'?'user':'environment';cam.deviceId='';startCamStream(false);};
+      document.getElementById('cam-device-select').onchange=e=>{cam.deviceId=e.target.value;startCamStream(true);};
+      document.getElementById('cam-tab-suits').onclick=()=>switchCamSubtab('suits');
+      document.getElementById('cam-tab-ranks').onclick=()=>switchCamSubtab('ranks');
+      document.getElementById('cam-tab-test').onclick=()=>switchCamSubtab('test');
+      document.getElementById('btn-capture-suit').onclick=()=>{
+        const cap=captureFullCardRGB(); if(!cap){toast('Flux vidéo indisponible.');return;}
+        const s=document.getElementById('bank-suit-select').value;
+        rgbBanks.suits[s].push({ thumb:cap.thumb, desc:cap.desc }); saveBanks(); renderBanksUI();
+        toast(`Photo ajoutée à Banque Couleurs : ${SUIT_SYMBOL[s]} ${SUIT_FR[s]} (${rgbBanks.suits[s].length})`);
+      };
+      document.getElementById('btn-capture-rank').onclick=()=>{
+        const cap=captureFullCardRGB(); if(!cap){toast('Flux vidéo indisponible.');return;}
+        const r=document.getElementById('bank-rank-select').value;
+        rgbBanks.ranks[r].push({ thumb:cap.thumb, desc:cap.desc }); saveBanks(); renderBanksUI();
+        toast(`Photo ajoutée à Banque Hauteurs : ${r==='T'?'10':r} (${rgbBanks.ranks[r].length})`);
+      };
+      document.getElementById('btn-test-capture').onclick=runTwoStepTest;
+      document.getElementById('chk-test-live').onchange=e=>{
+        if(cam.testTimer){clearInterval(cam.testTimer);cam.testTimer=null;}
+        if(e.target.checked) cam.testTimer=setInterval(runTwoStepTest, 450);
       };
 
-      // Actions Table Live
-      document.getElementById('act-fold').onclick = () => logAction(state.actingSeat, 'fold');
-      document.getElementById('act-check').onclick = () => logAction(state.actingSeat, 'check');
-      document.getElementById('act-call').onclick = () => logAction(state.actingSeat, 'call');
-      document.getElementById('act-raise-confirm').onclick = () => logAction(state.actingSeat, 'raise', parseFloat(document.getElementById('raise-slider').value));
-      document.getElementById('raise-slider').oninput = updateRaiseLabel;
-      document.querySelectorAll('.preset-btn').forEach(btn => btn.onclick = () => {
-        const a = state.seats[state.actingSeat];
-        const minR = state.currentBetBB === 0 ? 1 : rHalf(state.currentBetBB + Math.max(1, state.lastFullRaiseBB));
-        const maxT = rHalf(a.betStreetBB + a.stackBB);
-        const p = btn.dataset.preset;
-        const t = p==='p33'?state.potBB*0.33+state.currentBetBB:p==='p50'?state.potBB*0.5+state.currentBetBB:p==='p75'?state.potBB*0.75+state.currentBetBB:p==='pot'?state.potBB+state.currentBetBB:p==='allin'?maxT:minR;
-        document.getElementById('raise-slider').value = rHalf(Math.min(maxT, Math.max(minR, t)));
-        updateRaiseLabel();
-      });
-      document.getElementById('btn-undo').onclick = () => {
-        if (!state.historyStack.length) return;
-        Object.assign(state, JSON.parse(state.historyStack.pop()));
-        document.getElementById('btn-undo').disabled = state.historyStack.length === 0;
-        renderTable();
-      };
-      document.getElementById('btn-next-hand').onclick = () => startNewHand(true);
-      document.getElementById('btn-set-board').onclick = () => openCardPicker('board');
-      document.getElementById('btn-set-hero-cards').onclick = () => openCardPicker('hero');
-      document.getElementById('btn-scan-hero').onclick = () => { cam.active = true; document.getElementById('camera-modal').classList.remove('hidden'); startCamStream(false); };
-      document.getElementById('btn-open-calib').onclick = () => { cam.active = true; document.getElementById('camera-modal').classList.remove('hidden'); startCamStream(false); };
-
-      // Caméra
-      document.getElementById('cam-close').onclick = closeCameraModal;
-      document.getElementById('cam-switch-facing').onclick = () => { cam.facing = cam.detectedFacing === 'environment' ? 'user' : 'environment'; cam.deviceId = ''; startCamStream(false); };
-      document.getElementById('cam-device-select').onchange = e => { cam.deviceId = e.target.value; startCamStream(true); };
-      document.getElementById('cam-blind-toggle').onchange = e => document.getElementById('cam-blind-overlay').classList.toggle('hidden', !e.target.checked);
-      document.getElementById('calib-save-both').onclick = doSaveCap;
-
-      // Sélecteur 13×4
-      document.getElementById('cp-close').onclick = () => document.getElementById('card-picker-modal').classList.add('hidden');
-      document.getElementById('cp-clear').onclick = () => { cpTemp = []; renderCardPicker(); };
-      document.getElementById('cp-confirm').onclick = () => {
-        if (cpMode === 'hero') state.seats[0].cards = [...cpTemp];
-        else if (cpMode === 'board') { state.board = [null,null,null,null,null]; cpTemp.forEach((c, i) => state.board[i] = c); state.street = cpTemp.length>=5?'river':cpTemp.length===4?'turn':cpTemp.length===3?'flop':'preflop'; }
-        else if (cpMode === 'eq-hand') { if (cpTemp.length === 2) eqHands[cpHandIdx] = [...cpTemp]; else { toast('Sélectionnez exactement 2 cartes.'); return; } }
-        else { eqBoard = [null,null,null,null,null]; cpTemp.forEach((c, i) => eqBoard[i] = c); }
+      // Card picker
+      document.getElementById('cp-close').onclick=()=>document.getElementById('card-picker-modal').classList.add('hidden');
+      document.getElementById('cp-clear').onclick=()=>{cpTemp=[];renderCardPicker();};
+      document.getElementById('cp-confirm').onclick=()=>{
+        if(cpMode==='hero') state.seats[0].cards=[...cpTemp];
+        else if(cpMode==='board'){state.board=[null,null,null,null,null];cpTemp.forEach((c,i)=>state.board[i]=c);state.street=cpTemp.length>=5?'river':cpTemp.length===4?'turn':cpTemp.length===3?'flop':'preflop';}
+        else if(cpMode==='eq-hand'){if(cpTemp.length===2)eqHands[cpHandIdx]=[...cpTemp];else{toast('Choisissez 2 cartes.');return;}}
+        else {eqBoard=[null,null,null,null,null];cpTemp.forEach((c,i)=>eqBoard[i]=c);}
         document.getElementById('card-picker-modal').classList.add('hidden');
-        renderTable(); renderEqHands(); if (state.activeTab === 'calc') renderRangeCalc();
+        renderTable(); renderEqHands(); if(state.activeTab==='calc') renderRangeCalc();
       };
 
-      // Calculateur EV / Ranges
-      ['rc-actor','rc-street','rc-spot','rc-villain-pos'].forEach(id => document.getElementById(id).onchange = renderRangeCalc);
-      document.getElementById('btn-sync-from-table').onclick = () => { document.getElementById('rc-street').value = state.street; renderRangeCalc(); toast('Synchronisé avec Table Live.'); };
-      document.getElementById('btn-calc-ev-mc').onclick = () => {
-        const heroCards = state.seats[0].cards;
-        if (heroCards.length !== 2) { toast('Saisissez vos 2 cartes Hero sur Table Live.'); return; }
-        if (!currentSurvivingCombos.length) { toast('Aucun combo survivant dans la range.'); return; }
-        const visB = state.board.filter(Boolean);
-        let wins = 0, n = 4000;
-        const deckBase = [];
-        for (const s of SUITS) for (const r of RANKS) { const c = r+s; if (!visB.includes(c) && !heroCards.includes(c)) deckBase.push(c); }
-        for (let i = 0; i < n; i++) {
-          const v = currentSurvivingCombos[Math.floor(Math.random() * currentSurvivingCombos.length)];
-          if (v.some(c => heroCards.includes(c))) continue;
-          const rem = deckBase.filter(c => !v.includes(c));
-          const b = visB.slice();
-          while (b.length < 5 && rem.length) b.push(rem.splice(Math.floor(Math.random()*rem.length), 1)[0]);
-          const eH = evaluate7([...heroCards, ...b]).score, eV = evaluate7([...v, ...b]).score;
-          if (eH > eV) wins++; else if (eH === eV) wins += 0.5;
+      // EV/Ranges
+      ['rc-actor','rc-street','rc-spot','rc-villain-pos'].forEach(id=>document.getElementById(id).onchange=renderRangeCalc);
+      document.getElementById('btn-sync-from-table').onclick=()=>{document.getElementById('rc-street').value=state.street;renderRangeCalc();toast('Synchronisé.');};
+      document.getElementById('btn-calc-ev-mc').onclick=()=>{
+        const hc=state.seats[0].cards; if(hc.length!==2){toast('Saisissez vos 2 cartes Hero.');return;}
+        if(!currentSurvivingCombos.length){toast('Aucun combo survivant.');return;}
+        const vb=state.board.filter(Boolean); let w=0; const n=4000, db=[];
+        for(const s of SUITS) for(const r of RANKS){const c=r+s;if(!vb.includes(c)&&!hc.includes(c))db.push(c);}
+        for(let i=0;i<n;i++){
+          const v=currentSurvivingCombos[Math.floor(Math.random()*currentSurvivingCombos.length)]; if(v.some(c=>hc.includes(c)))continue;
+          const rem=db.filter(c=>!v.includes(c)), b=vb.slice();
+          while(b.length<5&&rem.length) b.push(rem.splice(Math.floor(Math.random()*rem.length),1)[0]);
+          const eH=evaluate7([...hc,...b]).score, eV=evaluate7([...v,...b]).score;
+          if(eH>eV)w++;else if(eH===eV)w+=0.5;
         }
-        const eqPct = (wins / n * 100).toFixed(1);
-        document.getElementById('ev-hero-eq').textContent = `${eqPct}%`;
-        document.getElementById('ev-result-line').textContent = `Calculé sur ${n} tirages vs ${currentSurvivingCombos.length} combos survivants.`;
+        document.getElementById('ev-hero-eq').textContent=`${(w/n*100).toFixed(1)}%`;
+        document.getElementById('ev-result-line').textContent=`${n} tirages vs ${currentSurvivingCombos.length} combos.`;
       };
 
-      // Équités & Matchups
-      document.getElementById('eq-add-hand').onclick = () => { if (eqHands.length < 5) { eqHands.push([null,null]); renderEqHands(); } };
-      document.getElementById('eq-preset-aakk').onclick = () => { eqHands = [['As','Ah'],['Ks','Kh']]; renderEqHands(); runMatchupMonteCarlo(); };
-      document.getElementById('eq-preset-flip').onclick = () => { eqHands = [['8s','8h'],['As','Ks']]; renderEqHands(); runMatchupMonteCarlo(); };
-      document.getElementById('eq-preset-3way').onclick = () => { eqHands = [['As','Ah'],['Ks','Kh'],['Qs','Js']]; renderEqHands(); runMatchupMonteCarlo(); };
-      document.getElementById('eq-preset-5way').onclick = () => { eqHands = [['As','Ah'],['Kd','Kc'],['Jh','Th'],['8c','8d'],['5s','4s']]; renderEqHands(); runMatchupMonteCarlo(); };
-      document.getElementById('eq-random-hands').onclick = () => {
-        const d = []; for (const s of SUITS) for (const r of RANKS) d.push(r+s);
-        eqHands = eqHands.map(() => [d.splice(Math.floor(Math.random()*d.length),1)[0], d.splice(Math.floor(Math.random()*d.length),1)[0]]);
-        renderEqHands();
-      };
-      document.getElementById('eq-clear-hands').onclick = () => { eqHands = [[null,null],[null,null]]; eqBoard = [null,null,null,null,null]; document.getElementById('eq-results-container').innerHTML = ''; renderEqHands(); };
-      document.getElementById('eq-toggle-board').onclick = () => document.getElementById('eq-board-panel').classList.toggle('hidden');
-      document.getElementById('eq-clear-board').onclick = () => { eqBoard = [null,null,null,null,null]; renderEqHands(); };
-      document.getElementById('eq-run-mc').onclick = runMatchupMonteCarlo;
+      // Equity & Matchups
+      document.getElementById('eq-add-hand').onclick=()=>{if(eqHands.length<5){eqHands.push([null,null]);renderEqHands();}};
+      document.getElementById('eq-preset-aakk').onclick=()=>{eqHands=[['As','Ah'],['Ks','Kh']];renderEqHands();runMatchupMonteCarlo();};
+      document.getElementById('eq-preset-flip').onclick=()=>{eqHands=[['8s','8h'],['As','Ks']];renderEqHands();runMatchupMonteCarlo();};
+      document.getElementById('eq-preset-3way').onclick=()=>{eqHands=[['As','Ah'],['Ks','Kh'],['Qs','Js']];renderEqHands();runMatchupMonteCarlo();};
+      document.getElementById('eq-preset-5way').onclick=()=>{eqHands=[['As','Ah'],['Kd','Kc'],['Jh','Th'],['8c','8d'],['5s','4s']];renderEqHands();runMatchupMonteCarlo();};
+      document.getElementById('eq-random-hands').onclick=()=>{const d=[];for(const s of SUITS)for(const r of RANKS)d.push(r+s);eqHands=eqHands.map(()=>[d.splice(Math.floor(Math.random()*d.length),1)[0],d.splice(Math.floor(Math.random()*d.length),1)[0]]);renderEqHands();};
+      document.getElementById('eq-clear-hands').onclick=()=>{eqHands=[[null,null],[null,null]];eqBoard=[null,null,null,null,null];document.getElementById('eq-results-container').innerHTML='';renderEqHands();};
+      document.getElementById('eq-toggle-board').onclick=()=>document.getElementById('eq-board-panel').classList.toggle('hidden');
+      document.getElementById('eq-clear-board').onclick=()=>{eqBoard=[null,null,null,null,null];renderEqHands();};
+      document.getElementById('eq-run-mc').onclick=runMatchupMonteCarlo;
 
-      // Réglages
-      document.getElementById('btn-open-settings').onclick = () => {
-        document.getElementById('set-num-players').value = String(state.numPlayers);
-        document.getElementById('set-sb').value = state.sbChips;
-        document.getElementById('set-bb').value = state.bbChips;
-        document.getElementById('set-four-color').checked = state.fourColorDeck;
+      // Settings & Admin
+      document.getElementById('btn-open-settings').onclick=()=>{
+        document.getElementById('set-num-players').value=String(state.numPlayers);
+        document.getElementById('set-sb').value=state.sbChips; document.getElementById('set-bb').value=state.bbChips;
+        document.getElementById('set-four-color').checked=state.fourColorDeck;
+        document.getElementById('set-api-key').value=state.userApiKey;
         document.getElementById('settings-modal').classList.remove('hidden');
       };
-      document.getElementById('settings-close').onclick = () => document.getElementById('settings-modal').classList.add('hidden');
-      document.getElementById('settings-save').onclick = () => {
-        const newN = Number(document.getElementById('set-num-players').value);
-        state.sbChips = Math.max(0.5, Number(document.getElementById('set-sb').value) || 1);
-        state.bbChips = Math.max(1, Number(document.getElementById('set-bb').value) || 2);
-        state.fourColorDeck = document.getElementById('set-four-color').checked;
-        if (newN !== state.numPlayers) { state.numPlayers = newN; state.btnSeat = 0; state.seats = initSeats(newN, state.startStackBB); startNewHand(false); }
-        else renderTable();
-        saveConfig(); document.getElementById('settings-modal').classList.add('hidden'); toast('Réglages enregistrés.');
+      document.getElementById('settings-close').onclick=()=>document.getElementById('settings-modal').classList.add('hidden');
+      document.getElementById('settings-save').onclick=()=>{
+        const newN=Number(document.getElementById('set-num-players').value);
+        state.sbChips=Math.max(0.5,Number(document.getElementById('set-sb').value)||1);
+        state.bbChips=Math.max(1,Number(document.getElementById('set-bb').value)||2);
+        state.fourColorDeck=document.getElementById('set-four-color').checked;
+        state.userApiKey=document.getElementById('set-api-key').value.trim();
+        if(newN!==state.numPlayers){state.numPlayers=newN;state.btnSeat=0;state.seats=initSeats(newN,state.startStackBB);startNewHand(false);}else renderTable();
+        saveConfig();document.getElementById('settings-modal').classList.add('hidden');toast('Réglages enregistrés.');
       };
+      document.getElementById('admin-save-key').onclick=()=>{state.userApiKey=document.getElementById('admin-api-key').value.trim();saveConfig();toast('Clé enregistrée.');};
 
-      // Compte Zero-Knowledge
-      document.getElementById('btn-open-account').onclick = () => document.getElementById('account-modal').classList.remove('hidden');
-      document.getElementById('acc-close').onclick = () => document.getElementById('account-modal').classList.add('hidden');
-      document.getElementById('acc-register').onclick = async () => {
-        const u = document.getElementById('acc-user').value.trim(), p = document.getElementById('acc-pass').value;
-        if (!u || p.length < 6) { document.getElementById('acc-status').textContent = 'Identifiant et mot de passe (≥ 6 car.) requis.'; return; }
-        const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-        const dek = await crypto.subtle.generateKey({ name:'AES-GCM', length:256 }, true, ['encrypt','decrypt']);
-        const { authHash, mek } = await deriveKeys(p, salt);
-        const wrappedDek = await crypto.subtle.wrapKey('raw', dek, mek, { name:'AES-GCM', iv });
-        const ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, dek, new TextEncoder().encode(JSON.stringify({ user: u, apiKey: state.userApiKey })));
-        localStorage.setItem(LS_VAULT_KEY, JSON.stringify({ user: u, authHash, salt: bufToB64(salt), iv: bufToB64(iv), wrappedDek: bufToB64(wrappedDek), ct: bufToB64(ct) }));
-        document.getElementById('acc-recovery-key').textContent = Array.from(crypto.getRandomValues(new Uint8Array(32))).map(b=>b.toString(16).padStart(2,'0')).join('');
+      // Account Vault
+      document.getElementById('btn-open-account').onclick=()=>document.getElementById('account-modal').classList.remove('hidden');
+      document.getElementById('acc-close').onclick=()=>document.getElementById('account-modal').classList.add('hidden');
+      document.getElementById('acc-register').onclick=async()=>{
+        const u=document.getElementById('acc-user').value.trim(),p=document.getElementById('acc-pass').value;
+        if(!u||p.length<6){document.getElementById('acc-status').textContent='Identifiant et mot de passe (≥ 6 car.) requis.';return;}
+        const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+        const dek=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);
+        const {authHash,mek}=await deriveKeys(p,salt);
+        const wDek=await crypto.subtle.wrapKey('raw',dek,mek,{name:'AES-GCM',iv});
+        const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},dek,new TextEncoder().encode(JSON.stringify({user:u,apiKey:state.userApiKey})));
+        localStorage.setItem(LS_VAULT_KEY,JSON.stringify({user:u,authHash,salt:bufToB64(salt),iv:bufToB64(iv),wrappedDek:bufToB64(wDek),ct:bufToB64(ct)}));
+        document.getElementById('acc-recovery-key').textContent=Array.from(crypto.getRandomValues(new Uint8Array(32))).map(b=>b.toString(16).padStart(2,'0')).join('');
         document.getElementById('acc-recovery-box').classList.remove('hidden');
-        document.getElementById('acc-status').textContent = 'Coffre Zero-Knowledge créé.';
+        document.getElementById('acc-status').textContent='Coffre Zero-Knowledge créé.';
       };
-      document.getElementById('acc-confirm-hide').onclick = () => {
-        if (!document.getElementById('acc-recovery-confirm').checked) { toast('Cochez la confirmation de sauvegarde.'); return; }
-        document.getElementById('acc-recovery-box').classList.add('hidden');
+      document.getElementById('acc-confirm-hide').onclick=()=>{if(!document.getElementById('acc-recovery-confirm').checked){toast('Cochez la confirmation.');return;}document.getElementById('acc-recovery-box').classList.add('hidden');};
+      document.getElementById('acc-login').onclick=async()=>{
+        try{
+          const raw=localStorage.getItem(LS_VAULT_KEY),p=document.getElementById('acc-pass').value; if(!raw||!p)return;
+          const v=JSON.parse(raw),{authHash,mek}=await deriveKeys(p,b64ToBuf(v.salt)); if(authHash!==v.authHash)throw new Error('bad');
+          const dek=await crypto.subtle.unwrapKey('raw',b64ToBuf(v.wrappedDek),mek,{name:'AES-GCM',iv:b64ToBuf(v.iv)},{name:'AES-GCM',length:256},false,['decrypt']);
+          const pt=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBuf(v.iv)},dek,b64ToBuf(v.ct))));
+          if(pt.apiKey)state.userApiKey=pt.apiKey; document.getElementById('acc-status').textContent=`Connecté : ${pt.user}`;
+        }catch(e){document.getElementById('acc-status').textContent='Mot de passe incorrect.';}
       };
-      document.getElementById('acc-login').onclick = async () => {
-        try {
-          const raw = localStorage.getItem(LS_VAULT_KEY), p = document.getElementById('acc-pass').value;
-          if (!raw || !p) return;
-          const v = JSON.parse(raw), { authHash, mek } = await deriveKeys(p, b64ToBuf(v.salt));
-          if (authHash !== v.authHash) throw new Error('bad');
-          const dek = await crypto.subtle.unwrapKey('raw', b64ToBuf(v.wrappedDek), mek, { name:'AES-GCM', iv: b64ToBuf(v.iv) }, { name:'AES-GCM', length:256 }, false, ['decrypt']);
-          const pt = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv: b64ToBuf(v.iv) }, dek, b64ToBuf(v.ct))));
-          if (pt.apiKey) state.userApiKey = pt.apiKey;
-          document.getElementById('acc-status').textContent = `Connecté : ${pt.user}`;
-        } catch (e) { document.getElementById('acc-status').textContent = 'Mot de passe incorrect.'; }
-      };
-      document.getElementById('acc-logout').onclick = () => { document.getElementById('acc-pass').value = ''; document.getElementById('acc-status').textContent = 'Déconnecté.'; };
+      document.getElementById('acc-logout').onclick=()=>{document.getElementById('acc-pass').value='';document.getElementById('acc-status').textContent='Déconnecté.';};
 
-      // Admin
-      document.getElementById('admin-save-key').onclick = () => { state.userApiKey = document.getElementById('admin-api-key').value.trim(); state.premiumEnabled = document.getElementById('admin-premium-toggle').checked; saveConfig(); toast('Paramètres admin enregistrés.'); };
-      document.getElementById('admin-audit-btn').onclick = () => {
-        const blob = new Blob([document.getElementById('admin-output').textContent], { type:'application/json' });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tablelive-audit.json'; a.click();
-      };
-
-      // Légal & CNIL
-      document.querySelectorAll('.open-legal').forEach(b => b.onclick = () => openLegal(b.dataset.legalTab));
-      document.querySelectorAll('.legal-tab').forEach(b => b.onclick = () => openLegal(b.dataset.tab));
-      document.getElementById('legal-close').onclick = () => document.getElementById('legal-modal').classList.add('hidden');
-      document.getElementById('btn-reopen-consent').onclick = () => document.getElementById('consent-banner').classList.remove('hidden');
-      document.getElementById('consent-customize').onclick = () => { const c = document.getElementById('consent-custom'); c.classList.toggle('hidden'); c.classList.toggle('flex'); };
-      document.getElementById('consent-accept').onclick = () => { state.consent = 'accepted'; document.getElementById('consent-banner').classList.add('hidden'); saveConfig(); };
-      document.getElementById('consent-refuse').onclick = () => { state.consent = 'refused'; document.getElementById('consent-banner').classList.add('hidden'); try { localStorage.removeItem(LS_CFG_KEY); } catch (e) {} };
+      // Legal & Consent
+      document.querySelectorAll('.open-legal').forEach(b=>b.onclick=()=>openLegal(b.dataset.legalTab));
+      document.querySelectorAll('.legal-tab').forEach(b=>b.onclick=()=>openLegal(b.dataset.tab));
+      document.getElementById('legal-close').onclick=()=>document.getElementById('legal-modal').classList.add('hidden');
+      document.getElementById('btn-reopen-consent').onclick=()=>document.getElementById('consent-banner').classList.remove('hidden');
+      document.getElementById('consent-accept').onclick=()=>{state.consent='accepted';document.getElementById('consent-banner').classList.add('hidden');saveConfig();saveBanks();};
+      document.getElementById('consent-refuse').onclick=()=>{state.consent='refused';document.getElementById('consent-banner').classList.add('hidden');try{localStorage.removeItem(LS_CFG_KEY);localStorage.removeItem(LS_BANKS_KEY);}catch(e){}};
 
       handleRoute();
     });
