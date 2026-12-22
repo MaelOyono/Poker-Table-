@@ -344,12 +344,12 @@
       display: flex; flex-direction: column;
     }
     .cam-viewport {
-      position: relative; flex: 1 1 auto;
-      background: #020705; overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-      min-height: 220px;
+    #cam-video {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: none;
+      transition: transform 120ms ease;
     }
-    #cam-video { width: 100%; height: 100%; object-fit: cover; }
+    #cam-video.is-mirrored { transform: scaleX(-1); }
     .blind-overlay {
       position: absolute; inset: 0; z-index: 10;
       background: rgba(3, 12, 9, 0.65);
@@ -869,9 +869,10 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
           <span id="cam-title" class="text-sm font-extrabold truncate">Moteur Hybride</span>
-          <span id="cam-facing-badge" class="badge badge-emerald">AVANT (selfie)</span>
+          <span id="cam-facing-badge" class="badge badge-emerald">Caméra ARRIÈRE — Normale (non inversée)</span>
+          <span class="badge badge-gold text-2xs">v2.4 — Fix caméra arrière</span>
         </div>
-        <div id="cam-sub" class="text-2xs text-dim truncate">Aperçu miroir • analyse canvas non-miroirée</div>
+        <div id="cam-sub" class="text-2xs text-dim truncate">Capture toujours à l'endroit • aperçu piloté par applyCameraTransform()</div>
       </div>
       <div class="flex items-center gap-1.5">
         <button id="cam-switch-facing" type="button" class="btn-xs">↺ Avant/Arr.</button>
@@ -879,11 +880,17 @@
       </div>
     </div>
 
-    <!-- Contrôles lecture / zoom / caméra -->
+    <!-- Contrôles lecture / zoom / orientation / caméra -->
     <div class="flex flex-wrap items-center justify-between gap-1.5" style="padding:6px 12px;background:#0a241c;border-bottom:1px solid rgba(255,255,255,0.08);">
       <div class="flex gap-1">
         <button type="button" data-read-mode="one-by-one" class="read-mode-btn btn-xs">1 par 1</button>
         <button type="button" data-read-mode="both" class="read-mode-btn btn-xs">2 ensemble</button>
+      </div>
+      <div class="flex items-center gap-1 flex-wrap">
+        <button id="cam-toggle-mirror" type="button" class="btn-xs">↔ Miroir : OFF</button>
+        <button id="cam-rotate-btn" type="button" class="btn-xs">↻ 0°</button>
+        <button id="cam-reset-orient" type="button" class="btn-xs" title="Réinitialiser l'orientation (mirror OFF, 0°)">↺ Init</button>
+        <span class="badge badge-emerald text-2xs">Capture toujours à l'endroit</span>
       </div>
       <div class="flex items-center gap-1">
         <span class="text-2xs text-dim">Zoom:</span>
@@ -931,6 +938,10 @@
           <label class="flex items-center gap-1 text-2xs text-muted" style="cursor:pointer;">
             <input id="calib-preview-blind" type="checkbox" style="width:14px;height:14px;" />
             <span>Aperçu Bouclier</span>
+          </label>
+          <label class="flex items-center gap-1 text-2xs text-muted" style="cursor:pointer;" title="Désactivé par défaut pour ne jamais inverser vos photos de référence">
+            <input id="calib-mirror-capture" type="checkbox" style="width:14px;height:14px;" />
+            <span>Aperçu miroir capture</span>
           </label>
         </div>
 
@@ -1268,7 +1279,8 @@
       fourColorDeck: false,
       activeDeckId: 'default',
       preferredDeviceId: '',
-      preferredFacing: 'user',
+      preferredFacing: 'environment',
+      camOrientByDevice: {},      // { [deviceId]: { mirror: boolean, rotation: 0|90|180|270 } }
       geminiModel: 'gemini-2.5-flash',
       geminiModelCustom: '',
       lapThreshold: 14,
@@ -1718,7 +1730,10 @@
       } catch (e) {}
       try {
         if ('serviceWorker' in navigator && location.protocol === 'https:') {
-          const sw = `self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',()=>{});`;
+          const sw = `const CACHE='tablelive-trainer-cache-v7';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(()=>self.skipWaiting()));});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('fetch',()=>{});`;
           navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
         }
       } catch (e) {}
@@ -2285,59 +2300,59 @@
 
       const rMargin = chosenR.score - (rankScores[1]?.score ?? 0);
       const sMargin = chosenS.score - (suitScores[1]?.score ?? 0);
-      const confident = chosenR.score >= state.nccRankThreshold
-        && chosenS.score >= state.nccSuitThreshold
-        && rMargin >= state.marginThreshold
-        && sMargin >= state.marginThreshold;
-
-      return {
-        calibrated: true, confident,
-        rank: chosenR.code, suit: chosenS.code,
-        rScore: chosenR.score, sScore: chosenS.score,
-        rMargin, sMargin,
-        rSecond: rankScores[1]?.code || '-', sSecond: suitScores[1]?.code || '-'
-      };
-    }
-
-    function drawVec28(vec, cid) {
-      const c = document.getElementById(cid); if (!c) return;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
-      if (!vec) return;
-      const cell = c.width / 28;
-      ctx.fillStyle = '#0f172a';
-      for (let y = 0; y < 28; y++) for (let x = 0; x < 28; x++) if (vec[y*28+x] > 0.5) ctx.fillRect(x*cell, y*cell, cell, cell);
-    }
-
-    // Auto-apprentissage protégé (ne remplace jamais un échantillon 'manual')
-    async function saveTemplateSample(rank, suit, ext, thumbDataUrl, source = 'manual') {
-      if (!ext || !ext.ok) return;
-      if (!templatesStore[state.activeDeckId]) templatesStore[state.activeDeckId] = { ranks: {}, suits: {} };
-      const dk = templatesStore[state.activeDeckId];
-      const pushCap = (map, key, vec) => {
-        const arr = map[key] || [];
-        const sample = { vec: Array.from(vec), thumb: thumbDataUrl, source, createdAt: Date.now() };
-        if (arr.length < 5) { arr.push(sample); }
-        else {
-          const autoIdx = arr.findIndex(x => x.source !== 'manual');
-          if (autoIdx >= 0) arr[autoIdx] = sample;
-          else if (source === 'manual') arr[0] = sample;
-        }
-        map[key] = arr;
-      };
-      if (rank) pushCap(dk.ranks, rank, ext.rankVec);
-      if (suit) pushCap(dk.suits, suit, ext.suitVec);
-      if (source !== 'manual') state.stats.autoLearned++;
-      await saveDecksAndTemplates();
-    }
-
-    // ---------- Contrôleur Caméra ----------
+    // ---------- Contrôleur Caméra (Orientation stricte Avant / Arrière) ----------
     const cam = {
       active: false, purpose: 'calib', targetSeat: 1, boardTarget: 'flop',
-      facing: 'user', deviceId: '', zoom: 1, stream: null, timer: null,
+      facing: 'environment', detectedFacing: 'environment', deviceId: '', zoom: 1,
+      mirrorPreview: false, rotationDeg: 0, mirrorCapture: false,
+      stream: null, timer: null,
       lastExt: null, lastThumb: '', stableCode: '', stableCount: 0,
       lockedCards: [], cooldownUntil: 0, gemBusy: false, gemFailedOnce: false,
     };
+
+    function detectCameraFacing(track, deviceLabel = '', requestedFacingMode = 'environment') {
+      try {
+        const fm = track?.getSettings?.().facingMode;
+        if (fm === 'environment') return 'environment';
+        if (fm === 'user') return 'user';
+      } catch (e) {}
+      const lbl = String(deviceLabel || track?.label || '');
+      if (/(back|rear|arri[eè]re|environment|world|extern|principal|t[eé]l[eé]|macro|main)/i.test(lbl)) return 'environment';
+      if (/(front|avant|user|selfie|facetime|true\s?depth)/i.test(lbl)) return 'user';
+      return requestedFacingMode === 'user' ? 'user' : 'environment';
+    }
+
+    function applyCameraTransform() {
+      const v = document.getElementById('cam-video');
+      const badge = document.getElementById('cam-facing-badge');
+      const mBtn = document.getElementById('cam-toggle-mirror');
+      const rBtn = document.getElementById('cam-rotate-btn');
+      if (v) {
+        v.classList.toggle('is-mirrored', Boolean(cam.mirrorPreview));
+        const parts = [];
+        if (cam.mirrorPreview) parts.push('scaleX(-1)');
+        if (cam.rotationDeg) parts.push(`rotate(${cam.rotationDeg}deg)`);
+        v.style.transform = parts.length ? parts.join(' ') : 'none';
+      }
+      if (badge) {
+        badge.textContent = cam.detectedFacing === 'environment'
+          ? 'Caméra ARRIÈRE — Normale (non inversée)'
+          : 'Caméra AVANT — Aperçu miroir';
+        badge.className = `badge ${cam.detectedFacing === 'environment' ? 'badge-emerald' : 'badge-gold'}`;
+      }
+      if (mBtn) {
+        mBtn.textContent = `↔ Miroir : ${cam.mirrorPreview ? 'ON' : 'OFF'}`;
+        mBtn.classList.toggle('seg-active', Boolean(cam.mirrorPreview));
+      }
+      if (rBtn) rBtn.textContent = `↻ ${cam.rotationDeg}°`;
+    }
+
+    function persistCamOrient() {
+      const key = cam.deviceId || cam.detectedFacing;
+      if (!state.camOrientByDevice) state.camOrientByDevice = {};
+      state.camOrientByDevice[key] = { mirror: Boolean(cam.mirrorPreview), rotation: cam.rotationDeg || 0 };
+      saveAllSettings();
+    }
 
     function setAimVisual(level, badge, hint = '') {
       const box = document.getElementById('aim-box');
@@ -2365,8 +2380,10 @@
       cam.active = true; cam.purpose = purpose;
       cam.targetSeat = opts.seatIdx ?? 1; cam.boardTarget = opts.boardTarget ?? 'flop';
       cam.lockedCards = []; cam.stableCode = ''; cam.stableCount = 0; cam.cooldownUntil = 0; cam.gemFailedOnce = false;
-      cam.facing = state.preferredFacing || 'user';
+      cam.facing = state.preferredFacing || 'environment';
       cam.deviceId = state.preferredDeviceId || '';
+      cam.mirrorCapture = false;
+      const mc = document.getElementById('calib-mirror-capture'); if (mc) mc.checked = false;
       document.getElementById('camera-modal').classList.remove('hidden');
       document.getElementById('cam-calib-panel').classList.toggle('hidden', purpose !== 'calib');
       document.getElementById('cam-blind-overlay').classList.toggle('hidden', purpose !== 'bot');
@@ -2398,8 +2415,18 @@
       try {
         cam.stream = await navigator.mediaDevices.getUserMedia(cons);
         v.srcObject = cam.stream; await v.play();
-        v.style.transform = cam.facing === 'user' ? 'scaleX(-1)' : 'none';
-        document.getElementById('cam-facing-badge').textContent = cam.facing === 'user' ? 'AVANT (selfie)' : 'ARRIÈRE';
+        const track = cam.stream.getVideoTracks()[0];
+        cam.detectedFacing = detectCameraFacing(track, track?.label || '', cam.facing);
+        const saved = (state.camOrientByDevice || {})[cam.deviceId || cam.detectedFacing];
+        if (saved) {
+          cam.mirrorPreview = Boolean(saved.mirror);
+          cam.rotationDeg = Number(saved.rotation) || 0;
+        } else {
+          // Règle stricte par défaut : ARRIÈRE = non inversée (OFF), AVANT = miroir ON (aperçu selfie)
+          cam.mirrorPreview = (cam.detectedFacing === 'user');
+          cam.rotationDeg = 0;
+        }
+        applyCameraTransform();
         await populateCameras();
         cam.timer = setInterval(runVisionTick, 140);
       } catch (e) {
@@ -2418,11 +2445,23 @@
       if (vAR > viewAR) { rH = vr.height; rW = rH * vAR; oX = (rW - vr.width)/2; oY = 0; }
       else { rW = vr.width; rH = rW / vAR; oX = 0; oY = (rH - vr.height)/2; }
       let bx = br.left - vr.left;
-      if (cam.facing === 'user') bx = vr.width - (bx + br.width);
+      if (cam.mirrorPreview) bx = vr.width - (bx + br.width);
       const sx0 = (bx + oX) * (v.videoWidth / rW), sy0 = (br.top - vr.top + oY) * (v.videoHeight / rH);
       const sw0 = br.width * (v.videoWidth / rW), sh0 = br.height * (v.videoHeight / rH);
       const sw = sw0 / cam.zoom, sh = sh0 / cam.zoom;
       return { sx: Math.max(0, Math.round(sx0+(sw0-sw)/2)), sy: Math.max(0, Math.round(sy0+(sh0-sh)/2)), sw: Math.max(20, Math.round(sw)), sh: Math.max(20, Math.round(sh)) };
+    }
+
+    function drawOrientedROI(targetCanvas, video, crop, W, H) {
+      const ctx = targetCanvas.getContext('2d', { willReadFrequently: true });
+      ctx.save();
+      ctx.clearRect(0, 0, W, H);
+      ctx.translate(W / 2, H / 2);
+      if (cam.rotationDeg) ctx.rotate((cam.rotationDeg * Math.PI) / 180);
+      if (cam.mirrorCapture) ctx.scale(-1, 1);
+      ctx.drawImage(video, crop.sx, crop.sy, crop.sw, crop.sh, -W / 2, -H / 2, W, H);
+      ctx.restore();
+      return ctx;
     }
 
     function runVisionTick() {
@@ -2433,8 +2472,7 @@
       const W = 72, H = 108;
       const wc = document.getElementById('cam-work-canvas');
       wc.width = W; wc.height = H;
-      const wctx = wc.getContext('2d', { willReadFrequently: true });
-      wctx.drawImage(v, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, W, H);
+      const wctx = drawOrientedROI(wc, v, crop, W, H);
       const rgba = wctx.getImageData(0, 0, W, H).data;
       cam.lastThumb = wc.toDataURL('image/jpeg', 0.62);
 
@@ -2504,7 +2542,7 @@
       const tOut = setTimeout(() => ctrl.abort(), 4500);
       try {
         const c = document.createElement('canvas'); c.width = 240; c.height = 360;
-        c.getContext('2d').drawImage(video, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, 240, 360);
+        drawOrientedROI(c, video, crop, 240, 360);
         const b64 = c.toDataURL('image/jpeg', 0.84).split(',')[1];
         const remList = getRemainingCards().join(',');
         const prompt = `Lis le coin de la carte poker visible. Cartes encore possibles dans le sabot: [${remList}]. Renvoie UNIQUEMENT du JSON: {"rank":"A|K|Q|J|T|9|8|7|6|5|4|3|2","suit":"s|h|d|c","confidence":0.0-1.0}`;
@@ -2889,10 +2927,26 @@
       document.getElementById('btn-scan-bots').onclick = launchBotScan;
       document.getElementById('cam-close').onclick = closeCameraModal;
       document.getElementById('cam-switch-facing').onclick = () => {
-        cam.facing = cam.facing === 'user' ? 'environment' : 'user';
+        cam.facing = cam.detectedFacing === 'environment' ? 'user' : 'environment';
         cam.deviceId = ''; state.preferredFacing = cam.facing; state.preferredDeviceId = '';
         saveAllSettings(); startCamStream(false);
       };
+      document.getElementById('cam-toggle-mirror').onclick = () => {
+        cam.mirrorPreview = !cam.mirrorPreview;
+        applyCameraTransform(); persistCamOrient();
+      };
+      document.getElementById('cam-rotate-btn').onclick = () => {
+        cam.rotationDeg = (cam.rotationDeg + 90) % 360;
+        applyCameraTransform(); persistCamOrient();
+      };
+      document.getElementById('cam-reset-orient').onclick = () => {
+        cam.mirrorPreview = (cam.detectedFacing === 'user');
+        cam.rotationDeg = 0; cam.mirrorCapture = false;
+        const mc = document.getElementById('calib-mirror-capture'); if (mc) mc.checked = false;
+        applyCameraTransform(); persistCamOrient();
+        toast('Orientation réinitialisée.');
+      };
+      document.getElementById('calib-mirror-capture').onchange = e => { cam.mirrorCapture = e.target.checked; };
       document.getElementById('cam-device-select').onchange = e => {
         cam.deviceId = e.target.value; state.preferredDeviceId = cam.deviceId;
         saveAllSettings(); startCamStream(true);
